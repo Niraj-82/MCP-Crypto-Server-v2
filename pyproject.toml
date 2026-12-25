@@ -27,7 +27,7 @@ build-backend = "hatchling.build"
 packages = ["src/mcp_crypto"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests/contract"]
+testpaths = ["tests/contract", "tests/domain", "tests/fault"]
 asyncio_mode = "strict"
 asyncio_default_fixture_loop_scope = "function"
 addopts = "-ra --strict-config --strict-markers"
@@ -35,7 +35,7 @@ addopts = "-ra --strict-config --strict-markers"
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-include = ["src/**/*.py", "tests/contract/**/*.py"]
+include = ["src/**/*.py", "tests/contract/**/*.py", "tests/domain/**/*.py", "tests/fault/**/*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -43,4 +43,4 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src/mcp_crypto", "tests/contract"]
+files = ["src/mcp_crypto", "tests/contract", "tests/domain", "tests/fault"]

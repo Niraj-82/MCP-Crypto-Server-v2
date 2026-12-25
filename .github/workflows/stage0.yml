@@ -1,4 +1,4 @@
-name: Stage 0 verification
+name: Stage 0 and Stage 1 verification
 
 on:
   push:
@@ -28,12 +28,12 @@ jobs:
       - run: uv lock --check
       - run: python -c "import subprocess, pathlib; assert pathlib.Path('uv.lock').read_bytes() == subprocess.check_output(['git', 'show', 'HEAD:uv.lock'])"
       - run: uv sync --frozen --no-dev
-      - run: uv run --no-sync python -c "import mcp_crypto, pydantic, importlib.util; assert importlib.util.find_spec('mcp') is None"
+      - run: uv run --no-sync python -c "import mcp_crypto, pydantic, importlib.util; from mcp_crypto.adapters.fixture import load; print(load().digest); assert importlib.util.find_spec('mcp') is None"
       - run: uv sync --frozen --extra protocol
       - run: uv run --no-sync python -c "import hashlib, pathlib, platform, mcp, fastapi, pydantic; print(platform.platform(), platform.python_version(), hashlib.sha256(pathlib.Path('uv.lock').read_bytes()).hexdigest())"
-      - run: uv run --no-sync ruff check src tests/contract
-      - run: uv run --no-sync ruff format --check src tests/contract
+      - run: uv run --no-sync ruff check src tests/contract tests/domain tests/fault
+      - run: uv run --no-sync ruff format --check src tests/contract tests/domain tests/fault
       - run: uv run --no-sync mypy
-      - run: uv run --no-sync pytest -W error --junitxml=stage0-results.xml
-      - run: uv run --no-sync python -c "import xml.etree.ElementTree as E; root=E.parse('stage0-results.xml'); cases=root.findall('.//testcase'); assert len(cases)==5 and not any(c.find('skipped') is not None for c in cases), 'missing or skipped probe'"
+      - run: uv run --no-sync pytest -W error --junitxml=verification.xml
+      - run: uv run --no-sync python -c "import xml.etree.ElementTree as E; root=E.parse('verification.xml'); cases=root.findall('.//testcase'); probes=[c for c in cases if c.get('classname','').endswith('test_sdk_smoke')]; assert len(probes)==5 and len(cases)>=57 and not any(c.find('skipped') is not None for c in cases), 'missing or skipped test'"
       - run: uv run --no-sync pip-audit --local
