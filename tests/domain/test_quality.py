@@ -51,3 +51,23 @@ def test_event_and_receipt_independent() -> None:
         quality(a.value.model_copy(update={"time_kind": "trade"}), j.checkpoint(), 5000)
         == "clock_unknown"
     )
+
+
+def test_local_error_counts_toward_freshness() -> None:
+    journal = load()
+    row = journal.rows[2]
+    assert isinstance(row, QuoteRow)
+    cp = journal.checkpoint()
+    observation = row.value.model_copy(update={"fixture_error_ms": 1})
+    # 1000 ms elapsed + 1 ms source uncertainty + local uncertainty.
+    assert quality(observation, cp.model_copy(update={"local_error_ms": 3999}), 5000) is None
+    assert quality(observation, cp.model_copy(update={"local_error_ms": 4000}), 5000) == "stale"
+
+
+def test_checkpoint_epoch_mismatch() -> None:
+    journal = load()
+    row = journal.rows[2]
+    assert isinstance(row, QuoteRow)
+    cp = journal.checkpoint()
+    assert quality(row.value, cp, 5000) is None
+    assert quality(row.value, cp.model_copy(update={"clock_epoch": "e2"}), 5000) == "clock_unknown"

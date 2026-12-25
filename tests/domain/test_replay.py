@@ -168,3 +168,34 @@ def test_revision_time_alone_does_not_change_alignment() -> None:
     result = compare(variant(j, (*j.rows[:-1], amended)))
     assert result.data and result.data.range_bps == "99.50"
     assert result.receipt.selected[1].value.revision_observed_at == changed
+
+
+def test_unit_mismatch_blocks_older_quote() -> None:
+    journal = load()
+    older = journal.rows[2]
+    assert isinstance(older, QuoteRow)
+    assert compare(journal).data is not None
+    later = older.observed_at + timedelta(milliseconds=500)
+    wrong_unit = older.value.model_copy(
+        update={
+            "observation_id": "v7",
+            "unit": "USDT",
+            "event_at": later,
+            "initial_receipt_utc": later,
+            "initial_receipt_tick": 500,
+            "revision_observed_at": later,
+        }
+    )
+    newer = QuoteRow(
+        offset=7,
+        logical_id="A3",
+        revision=1,
+        supersedes=None,
+        observed_at=later,
+        value=wrong_unit,
+    )
+    result = compare(variant(journal, (*journal.rows, newer), 7))
+    assert result.data is None
+    assert result.reasons == ("unit_mismatch",)
+    assert result.receipt.excluded == (("A", "unit_mismatch"),)
+    assert [row.offset for row in result.receipt.selected] == [6]
