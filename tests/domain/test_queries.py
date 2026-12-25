@@ -44,8 +44,24 @@ def test_partial_and_revocation() -> None:
             self.epoch += 1
             return Grant("test", self.epoch, frozenset(("A", "B", "C")))
 
-    with pytest.raises(Denied):
-        compare_quotes(j, q, Revoked())
+    class Blocked:
+        def current(self) -> Grant:
+            return Grant("test", 1, frozenset())
+
+    start = j.checkpoint().event_horizon - timedelta(seconds=1)
+    history = GetOHLCV(
+        venue="A", market=PAIR, interval="1m", start=start, end=start + timedelta(minutes=1)
+    )
+    ticker = GetTicker(venue="A", market=PAIR, metric="bid")
+    for grants in (Blocked(), Revoked()):
+        with pytest.raises(Denied, match="source_denied"):
+            compare_quotes(j, q, grants)
+        with pytest.raises(Denied, match="source_denied"):
+            get_ticker(j, ticker, grants)
+        with pytest.raises(Denied, match="source_denied"):
+            list_markets(j, ListMarkets(venue="A"), grants)
+        with pytest.raises(Denied, match="source_denied"):
+            get_ohlcv(j, history, grants)
 
 
 def test_history() -> None:

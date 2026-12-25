@@ -8,7 +8,7 @@ from pydantic import Field, model_validator
 from mcp_crypto.domain.identity import SECONDS, UTC, Id, Interval, Market, Model
 from mcp_crypto.domain.replay import CandleRow, MappingRow, aligned, resolve
 
-from .ports import Reader
+from .ports import Grants, Reader, authorized
 
 
 class ListMarkets(Model):
@@ -49,7 +49,12 @@ class CandlePage(Model):
     reasons: tuple[str, ...]
 
 
-def list_markets(reader: Reader, intent: ListMarkets) -> MarketPage:
+def list_markets(reader: Reader, intent: ListMarkets, grants: Grants | None = None) -> MarketPage:
+    with authorized(grants, (intent.venue,)):
+        return _list_markets(reader, intent)
+
+
+def _list_markets(reader: Reader, intent: ListMarkets) -> MarketPage:
     cp = reader.checkpoint()
     rows = reader.prefix(cp)
     active = [
@@ -66,7 +71,12 @@ def list_markets(reader: Reader, intent: ListMarkets) -> MarketPage:
     return MarketPage(markets=tuple(markets[: intent.limit]), complete=not reasons, reasons=reasons)
 
 
-def get_ohlcv(reader: Reader, intent: GetOHLCV) -> CandlePage:
+def get_ohlcv(reader: Reader, intent: GetOHLCV, grants: Grants | None = None) -> CandlePage:
+    with authorized(grants, (intent.venue,)):
+        return _get_ohlcv(reader, intent)
+
+
+def _get_ohlcv(reader: Reader, intent: GetOHLCV) -> CandlePage:
     cp = reader.checkpoint()
     rows = reader.prefix(cp)
     step = timedelta(seconds=SECONDS[intent.interval])

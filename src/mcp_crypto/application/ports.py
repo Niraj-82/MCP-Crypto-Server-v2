@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -17,3 +19,17 @@ class Grants(Protocol):
 
 class Denied(Exception):
     pass
+
+
+@contextmanager
+def authorized(grants: Grants | None, venues: tuple[str, ...]) -> Iterator[None]:
+    """The local synthetic fixture is readable without an external grant service."""
+    if grants is None:
+        yield
+        return
+    snapshot = grants.current()
+    if not snapshot.venues.issuperset(venues):
+        raise Denied("source_denied")
+    yield
+    if grants.current() != snapshot:
+        raise Denied("source_denied")

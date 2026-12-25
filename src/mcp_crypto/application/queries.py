@@ -8,7 +8,7 @@ from mcp_crypto.domain.numbers import display, range_bps
 from mcp_crypto.domain.quality import Checkpoint, alignment, quality
 from mcp_crypto.domain.replay import QuoteRow, select
 
-from .ports import Denied, Grants, Reader
+from .ports import Grants, Reader, authorized
 
 
 class CompareQuotes(Model):
@@ -61,9 +61,11 @@ class Result[T](Model):
 def compare_quotes(
     journal: Reader, intent: CompareQuotes, grants: Grants | None = None
 ) -> Result[Comparison]:
-    grant = grants.current() if grants else None
-    if grant and not grant.venues.issuperset(intent.venues):
-        raise Denied("source_denied")
+    with authorized(grants, intent.venues):
+        return _compare(journal, intent)
+
+
+def _compare(journal: Reader, intent: CompareQuotes) -> Result[Comparison]:
     cp = journal.checkpoint(intent.checkpoint_id)
     selection = select(journal, cp, intent.market, intent.metric, intent.venues)
     excluded = list(selection.excluded)
@@ -100,14 +102,19 @@ def compare_quotes(
                 range_bps=display(ratio),
                 included=tuple(r.value.venue for r in eligible),
             )
-    if grants and grants.current() != grant:
-        raise Denied("source_denied")
     return Result[Comparison](
         status="ok" if data else "unavailable", data=data, reasons=reasons, receipt=receipt
     )
 
 
-def get_ticker(journal: Reader, intent: GetTicker) -> Result[QuoteRow]:
+def get_ticker(
+    journal: Reader, intent: GetTicker, grants: Grants | None = None
+) -> Result[QuoteRow]:
+    with authorized(grants, (intent.venue,)):
+        return _ticker(journal, intent)
+
+
+def _ticker(journal: Reader, intent: GetTicker) -> Result[QuoteRow]:
     cp = journal.checkpoint()
     selected = select(journal, cp, intent.market, intent.metric, (intent.venue,))
     row = selected.selected[0] if selected.selected else None
