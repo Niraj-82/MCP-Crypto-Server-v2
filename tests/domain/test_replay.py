@@ -236,3 +236,121 @@ def test_identity_and_checkpoint_refusals() -> None:
     missing = quote.model_copy(update={"value": quote.value.model_copy(update={"event_at": None})})
     modified = j.model_copy(update={"rows": (*j.rows[:2], missing, *j.rows[3:])})
     assert compare(modified, "c4").reasons == ("clock_unknown",)
+
+
+@pytest.mark.parametrize("fraction", ["", ".000001", ".123000", ".999999"])
+def test_utc_roundtrip(fraction: str) -> None:
+    from mcp_crypto.domain.quality import Observation
+
+    row = load().rows[2]
+    assert isinstance(row, QuoteRow)
+    instant = f"2026-01-01T12:00:00{fraction}Z"
+    fields = ("event_at", "initial_receipt_utc", "revision_observed_at")
+    value = Observation.model_validate({**row.value.model_dump(), **dict.fromkeys(fields, instant)})
+    assert Observation.model_validate_json(value.model_dump_json()) == value
+    assert all(value.model_dump(mode="json")[field] == instant for field in fields)
+
+
+@pytest.mark.parametrize("fraction", [".0", ".001", ".000000", ".1234567", ".9999999"])
+def test_noncanonical_utc(fraction: str) -> None:
+    from mcp_crypto.domain.identity import utc
+
+    with pytest.raises(ValueError):
+        utc(f"2026-01-01T12:00:00{fraction}Z")
+
+
+def test_revision_identity() -> None:
+    from mcp_crypto.domain.replay import reduce_rows
+
+    j = load()
+    quote, mapping = j.rows[-1], j.rows[0]
+    assert isinstance(quote, QuoteRow) and isinstance(mapping, MappingRow)
+    changed = quote.model_copy(update={"value": quote.value.model_copy(update={"unit": "EUR"})})
+    with pytest.raises(ValueError, match="invalid_chain"):
+        reduce_rows((*j.rows[:-1], changed))
+    for change in ({"base_id": "ETH"}, {"quote_id": "EUR"}, {"native_id": "ETHUSD"}):
+        amendment = mapping.model_copy(
+            update={
+                "offset": 7,
+                "revision": 2,
+                "supersedes": 1,
+                "value": mapping.value.model_copy(update=change),
+            }
+        )
+        with pytest.raises(ValueError, match="invalid_chain"):
+            reduce_rows((*j.rows, amendment))
+    corrected = amendment.model_copy(
+        update={
+            "value": mapping.value.model_copy(
+                update={"effective_until": j.checkpoint().event_horizon}
+            )
+        }
+    )
+    assert corrected in reduce_rows((*j.rows, corrected))
+
+
+def test_observation_relevance() -> None:
+    j = load()
+    mapping, quote = j.rows[0], j.rows[2]
+    assert isinstance(mapping, MappingRow) and isinstance(quote, QuoteRow)
+    other = mapping.model_copy(
+        update={
+            "offset": 7,
+            "logical_id": "eth",
+            "value": mapping.value.model_copy(
+                update={"native_id": "ETHUSD", "base_id": "ETH", "mapping_id": "eth"}
+            ),
+        }
+    )
+    for native, event, reason in (
+        ("ETHUSD", None, ()),
+        ("ETHUSD", quote.value.event_at, ()),
+        (mapping.value.native_id, mapping.value.effective_from - timedelta(microseconds=1), ()),
+        (mapping.value.native_id, None, ("clock_unknown",)),
+        ("unknown", None, ("clock_unknown",)),
+        ("unknown", quote.value.event_at, ("unknown_mapping",)),
+    ):
+        extra = quote.model_copy(
+            update={
+                "logical_id": "extra",
+                "offset": 8,
+                "value": quote.value.model_copy(
+                    update={"observation_id": "extra", "native_id": native, "event_at": event}
+                ),
+            }
+        )
+        result = compare(variant(j, (*j.rows, other, extra), 8))
+        assert result.reasons == reason
+
+
+def test_ambiguity_only_blocks_potential_winner() -> None:
+    j = load()
+    mapping, quote = j.rows[0], j.rows[2]
+    assert isinstance(mapping, MappingRow) and isinstance(quote, QuoteRow)
+    later = quote.observed_at + timedelta(microseconds=1)
+    overlap = mapping.model_copy(
+        update={
+            "offset": 7,
+            "logical_id": "eth",
+            "value": mapping.value.model_copy(
+                update={"base_id": "ETH", "mapping_id": "eth", "effective_until": later}
+            ),
+        }
+    )
+    assert compare(variant(j, (*j.rows, overlap), 7)).reasons == ("ambiguous_mapping",)
+    newer = quote.model_copy(
+        update={
+            "offset": 8,
+            "observed_at": later,
+            "logical_id": "new",
+            "value": quote.value.model_copy(
+                update={
+                    "observation_id": "new",
+                    "event_at": later,
+                    "initial_receipt_utc": later,
+                    "revision_observed_at": later,
+                }
+            ),
+        }
+    )
+    assert compare(variant(j, (*j.rows, overlap, newer), 8)).data is not None

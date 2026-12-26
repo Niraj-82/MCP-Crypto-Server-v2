@@ -8,4 +8,4 @@
 
 The development branch is `v2/stage-0`. The frozen FZ1 specification remains authoritative.
 
-Stage 2 implementation and local verification are recorded. [Stage 3](stage2/handoff.md) awaits owner authorization. See [navigation and maintenance](../AGENTS.md) and [source map](../REPO_MAP.md).
+[Stage 3 engineering](stage3/plan.md) is authorized. Entry corrections and seven mutation controls are complete. Pilot access requires separate approval and G7/G8. See [navigation and maintenance](../AGENTS.md) and [source map](../REPO_MAP.md).

@@ -9,6 +9,8 @@ from mcp_crypto.adapters.fixture import reject_constant, unique
 from mcp_crypto.application.ports import Denied, Grant, Grants, Reader
 from mcp_crypto.interfaces import mcp, rest
 
+from .config import FIXTURE_VENUES
+
 LIMIT = 65536
 MAX_OUTPUT = 256 * 1024
 Send = Callable[[int, bytes], Awaitable[None]]
@@ -46,7 +48,7 @@ def encode(payload: dict[str, Any]) -> bytes:
     return json.dumps(payload, separators=(",", ":"), allow_nan=False).encode()
 
 
-def valid_grant(grant: Grant) -> bool:
+def valid_grant(grant: Grant, venues: frozenset[str]) -> bool:
     return (
         isinstance(grant, Grant)
         and isinstance(grant.partition, str)
@@ -55,12 +57,15 @@ def valid_grant(grant: Grant) -> bool:
         and grant.epoch >= 0
         and isinstance(grant.venues, frozenset)
         and bool(grant.venues)
-        and grant.venues <= {"A", "B"}
+        and grant.venues <= venues
     )
 
 
 class Gateway:
-    def __init__(self, reader: Reader, grants: Grants):
+    def __init__(self, reader: Reader, grants: Grants, *, venues: frozenset[str] = FIXTURE_VENUES):
+        if not isinstance(venues, frozenset) or not venues or not venues <= FIXTURE_VENUES:
+            raise ValueError("invalid_fixture_authority")
+        self.venues = venues
         self.service = rest.Service(reader, grants)
         self.sdk = mcp.server(self.service)
         self.active = 0
@@ -90,7 +95,7 @@ class Gateway:
             try:
                 async with asyncio.timeout_at(deadline):
                     grant = self.service.grants.current()
-                    if not valid_grant(grant):
+                    if not valid_grant(grant, self.venues):
                         raise Denied()
                     if tool is None:
                         status, payload = await mcp.dispatch(self.sdk, grant, body, headers)

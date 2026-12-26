@@ -67,10 +67,17 @@ def identity(row: Entry) -> tuple[object, ...]:
     v = row.value
     key = (v.venue, v.native_id)
     if isinstance(v, Observation):
-        return (*key, v.metric, v.initial_receipt_utc, v.initial_receipt_tick, v.clock_epoch)
+        return (
+            *key,
+            v.metric,
+            v.unit,
+            v.initial_receipt_utc,
+            v.initial_receipt_tick,
+            v.clock_epoch,
+        )
     if isinstance(v, Candle):
         return (*key, v.interval, v.open_at)
-    return (*key, v.mapping_id)
+    return (*key, v.mapping_id, v.market)
 
 
 def reduce_rows(rows: tuple[Entry, ...]) -> tuple[Entry, ...]:
@@ -168,7 +175,11 @@ def select(
     versions: list[str] = []
     excluded: list[tuple[str, str]] = []
     for venue in venues:
-        candidates: list[tuple[datetime, int, QuoteRow, str]] = []
+        candidates: list[tuple[datetime, int, QuoteRow, str | None]] = []
+        catalog: dict[str, list[Instrument]] = {}
+        for mapping in rows:
+            if isinstance(mapping, MappingRow) and mapping.value.venue == venue:
+                catalog.setdefault(mapping.value.native_id, []).append(mapping.value)
         reason = None
         for row in rows:
             if not isinstance(row, QuoteRow):
@@ -176,22 +187,30 @@ def select(
             v = row.value
             if v.venue != venue or v.metric != metric:
                 continue
+            known = catalog.get(v.native_id, [])
             if v.event_at is None:
+                if known and all(m.market != market for m in known):
+                    continue
                 reason = "clock_unknown"
                 break
             if v.event_at > cp.event_horizon:
                 continue
-            mappings = resolve(rows, venue, v.native_id, v.event_at)
-            if len(mappings) != 1:
-                reason = "ambiguous_mapping" if mappings else "unknown_mapping"
+            mappings = [m for m in known if m.covers(v.event_at)]
+            if not mappings:
+                if known and v.event_at < min(m.effective_from for m in known):
+                    continue
+                reason = "unknown_mapping"
                 break
-            if mappings[0].market == market:
-                candidates.append((v.event_at, row.offset, row, mappings[0].mapping_id))
+            if any(m.market == market for m in mappings):
+                mapping_id = mappings[0].mapping_id if len(mappings) == 1 else None
+                candidates.append((v.event_at, row.offset, row, mapping_id))
         if reason or not candidates:
             excluded.append((venue, reason or "missing"))
         else:
             _, _, winner, mapping_id = max(candidates)
-            if winner.value.unit != market.quote_id:
+            if mapping_id is None:
+                excluded.append((venue, "ambiguous_mapping"))
+            elif winner.value.unit != market.quote_id:
                 excluded.append((venue, "unit_mismatch"))
             else:
                 selected.append(winner)

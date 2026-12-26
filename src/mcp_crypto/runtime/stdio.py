@@ -6,6 +6,8 @@ import sys
 from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any
 
+from mcp import types
+
 from mcp_crypto.adapters.fixture import load
 from mcp_crypto.interfaces.mcp import error
 
@@ -74,15 +76,19 @@ async def serve(
                     await send(400, encode(error(None, -32700, "parse_error")[1]))
                     continue
                 key = body.get("id")
-                if (
-                    "id" not in body
-                    and body.get("jsonrpc") == "2.0"
-                    and body.get("method") == "notifications/cancelled"
-                ):
-                    params = body.get("params")
-                    target = params.get("requestId") if isinstance(params, dict) else None
-                    if type(target) in (str, int) and target in running:
-                        running[target].cancel()
+                if "id" not in body:
+                    try:
+                        notice = types.JSONRPCNotification.model_validate(body)
+                        if set(body) - {"jsonrpc", "method", "params"} or not notice.method:
+                            raise ValueError
+                    except ValueError:
+                        await send(400, encode(error(None, -32600, "invalid_request")[1]))
+                        continue
+                    if notice.method == "notifications/cancelled":
+                        params = body.get("params")
+                        target = params.get("requestId") if isinstance(params, dict) else None
+                        if type(target) in (str, int) and target in running:
+                            running[target].cancel()
                     continue
                 if not isinstance(key, (str, int)) or isinstance(key, bool) or key in running:
                     await send(400, encode(error(None, -32600, "invalid_request")[1]))

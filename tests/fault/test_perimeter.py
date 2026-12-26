@@ -196,6 +196,12 @@ async def test_perimeter(caplog: pytest.LogCaptureFixture) -> None:
         req = scope(app, "/api/v2/list_markets")
         req["headers"].append((key, value))
         await reject(req, status)
+    req = scope(app, "/api/v2/list_markets")
+    req["query_string"] = b"venue=A"
+    await reject(req, 401)
+    req = scope(app, "/api/v2/list_markets")
+    req["headers"].append(req["headers"][0])
+    await reject(req, 421)
     req = scope(app, "/api/v1/utils/status")
     await reject(req, 410)
     req["headers"].pop(1)
@@ -271,6 +277,10 @@ async def test_page_binding() -> None:
     page = service.execute("list_markets", next_query, GRANT)["result"]["data"]
     assert page["markets"][0]["base_id"] == "ETH" and page["next_cursor"] is None
     assert service.execute("list_markets", next_query, GRANT)["result"]["data"] == page
+    spy.digest = "different-fixture"
+    with pytest.raises(Invalid):
+        service.execute("list_markets", next_query, GRANT)
+    spy.digest = j.digest
     for changes in ({"venue": "B"}, {"limit": 2}, {"cursor": first["next_cursor"] + "!"}):
         with pytest.raises(Invalid):
             service.execute("list_markets", {**next_query, **changes}, GRANT)
@@ -482,3 +492,34 @@ async def test_encoded_limit() -> None:
         send,
     )
     assert gate.active == 0
+
+
+async def test_delivery_readiness() -> None:
+    spy = Spy(GRANT)
+    gate = Gateway(spy, spy)
+    sent: list[tuple[int, bytes]] = []
+
+    async def send(status: int, data: bytes) -> None:
+        sent.append((status, data))
+
+    task = asyncio.create_task(gate.respond({"venue": "A"}, send, tool="list_markets"))
+    await asyncio.sleep(0)
+    assert spy.reads and not sent
+    gate.ready = False
+    await task
+    assert sent[0][0] == 403 and b"source_denied" in sent[0][1]
+    assert gate.active == 0
+
+
+async def test_fixture_authority() -> None:
+    spy = Spy(GRANT)
+    for invalid in (frozenset(), frozenset({"live"})):
+        with pytest.raises(ValueError):
+            Gateway(spy, spy, venues=invalid)
+    gate = Gateway(spy, spy, venues=frozenset({"A"}))
+
+    async def send(status: int, data: bytes) -> None:
+        assert status == 403
+
+    await gate.respond({"venue": "A"}, send, tool="list_markets")
+    assert spy.reads == 0

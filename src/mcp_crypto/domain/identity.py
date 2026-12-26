@@ -2,7 +2,14 @@ from datetime import UTC as UTC_ZONE
 from datetime import datetime
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    PlainSerializer,
+    StringConstraints,
+    model_validator,
+)
 
 
 class Model(BaseModel):
@@ -18,10 +25,14 @@ Interval = Literal["1m", "5m", "1h", "1d"]
 SECONDS: dict[Interval, int] = {"1m": 60, "5m": 300, "1h": 3600, "1d": 86400}
 
 
+def canonical_utc(value: datetime) -> str:
+    return value.isoformat().replace("+00:00", "Z")
+
+
 def utc(value: object) -> datetime:
     if isinstance(value, str) and value.endswith("Z"):
         parsed = datetime.fromisoformat(value)
-        if parsed.isoformat().replace("+00:00", "Z") != value:
+        if canonical_utc(parsed) != value:
             raise ValueError("noncanonical_utc")
         value = parsed
     if not isinstance(value, datetime) or value.tzinfo != UTC_ZONE:
@@ -29,7 +40,7 @@ def utc(value: object) -> datetime:
     return value
 
 
-UTC = Annotated[datetime, BeforeValidator(utc)]
+UTC = Annotated[datetime, BeforeValidator(utc), PlainSerializer(canonical_utc, when_used="json")]
 
 
 class Market(Model):

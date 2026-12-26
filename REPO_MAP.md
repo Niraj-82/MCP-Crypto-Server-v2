@@ -37,7 +37,7 @@ flowchart LR
 |fixtures/synthetic/manifest.json|Generation and segment integrity metadata.|fault/test_fixture.py|
 |fixtures/synthetic/segment-1.json|Synthetic mapping, quote and candle records.|domain/test_replay.py, test_queries.py|
 |adapters/fixture.py|load → verify → read and row. Decode bounded files, reject duplicate keys and construct Journal or raise FixtureError.|fault/test_fixture.py|
-|domain/identity.py|Model, Market, Instrument, native IDs, intervals and utc validation.|domain/test_replay.py, test_quality.py|
+|domain/identity.py|Model, Market, Instrument, native IDs, intervals and canonical UTC through microseconds.|domain/test_replay.py, test_quality.py|
 |domain/numbers.py|quantity and price parse bounded values. midpoint and range_bps use Fraction. display rounds for presentation.|domain/test_numbers.py|
 |domain/quality.py|Observation and Checkpoint. quality evaluates freshness and clock evidence. alignment checks comparability. Uses identity and numbers.|domain/test_quality.py|
 |domain/replay.py|Candle, MappingRow, QuoteRow, CandleRow and Journal. identity and reduce_rows handle revisions. resolve and select apply mapping and visibility rules. Reader defines the read interface. Uses identity, numbers and quality.|domain/test_replay.py|
@@ -51,7 +51,7 @@ flowchart LR
 |---|---|---|
 |interfaces/rest.py|Service binds the four typed inputs to queries and history. Cursor signs scoped positions. Output validates closed projections and safe failures.|contract/test_parity.py, fault/test_perimeter.py|
 |interfaces/mcp.py|SDK Server registration, modern dispatch, discovery, mirrors and structured/text result pair. Uses Service.|protocol/test_wire.py, contract/test_parity.py|
-|runtime/config.py|LocalGrants fixes the synthetic A/B partition and epoch alongside the manifest pin.|fault/test_perimeter.py|
+|runtime/config.py|LocalGrants and FIXTURE_VENUES define synthetic authority. Gateway validates configured subsets and delivery readiness.|fault/test_perimeter.py|
 |runtime/gateway.py|Bounded duplicate-free JSON, admission, deadlines, response leases and final grant check. Owns SDK and Service.|fault/test_perimeter.py|
 |runtime/stdio.py|Bounded LF framing, concurrent request IDs, cancellation and serialized stdout.|protocol/test_wire.py, contract/test_parity.py|
 |runtime/asgi.py|loopback creates a local Uvicorn server and separate secret. App validates perimeter, routes to Gateway and observes disconnects and lifespan.|fault/test_perimeter.py, protocol/test_wire.py|

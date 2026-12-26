@@ -79,6 +79,7 @@ async def test_matrix() -> None:
     )
     await rpc(call, {"mcp-method": "tools/call"}, 400, -32020)
     await rpc({**call, "params": {**call["params"], "arguments": None}}, mirror, 400, -32602)
+    await rpc({**call, "params": {**call["params"], "extra": "x"}}, mirror, 400, -32602)
     await rpc({**BASE, "extra": "x"}, {}, 400, -32600)
     await rpc(
         {**BASE, "params": {"_meta": {**META, "io.modelcontextprotocol/clientCapabilities": []}}},
@@ -209,3 +210,27 @@ async def test_stdio_cancellation() -> None:
 
     await serve(app.gate, read, write)
     assert app.gate.active == 0
+
+
+async def test_stdio_notifications() -> None:
+    app, _ = create(8080)
+    messages = [
+        json.dumps(BASE).encode() + b"\n",
+        b'{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":true}}\n',
+        b'{"jsonrpc":"2.0","method":"notifications/initialized"}\n',
+        b'{"jsonrpc":"2.0","method":"unknown"}\n',
+        b'{"jsonrpc":"2.0","method":"tools/list"}\n',
+        b'{"jsonrpc":"2.0","method":1}\n',
+    ]
+    output: list[dict[str, Any]] = []
+
+    async def read(n: int) -> bytes:
+        return messages.pop(0) if messages else b""
+
+    async def write(data: bytes) -> None:
+        output.append(json.loads(data))
+
+    await serve(app.gate, read, write)
+    assert len(output) == 2
+    assert any(item["id"] == 1 and "result" in item for item in output)
+    assert any(item["id"] is None and item["error"]["code"] == -32600 for item in output)
