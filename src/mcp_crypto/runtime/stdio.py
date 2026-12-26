@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+import sys
 from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any
 
@@ -98,7 +99,7 @@ def write_all(data: bytes) -> None:
 
 
 async def main() -> None:
-    if os.name == "nt":
+    if sys.platform == "win32":
         import msvcrt
 
         for fd in (0, 1):
