@@ -35,5 +35,5 @@ jobs:
       - run: uv run --no-sync ruff format --check src tests/protocol tests/contract tests/domain tests/fault
       - run: uv run --no-sync mypy
       - run: uv run --no-sync pytest -W error --junitxml=verification.xml
-      - run: uv run --no-sync python -c "import xml.etree.ElementTree as E; root=E.parse('verification.xml'); cases=root.findall('.//testcase'); probes=[c for c in cases if c.get('classname','').endswith('test_sdk_smoke')]; assert len(probes)==5 and len(cases)>=100 and any(c.get('name')=='test_parity' for c in cases) and not any(c.find('skipped') is not None for c in cases), 'missing or skipped test'"
+      - run: uv run --no-sync python -c "import xml.etree.ElementTree as E; root=E.parse('verification.xml'); cases=root.findall('.//testcase'); probes=[c for c in cases if c.get('classname','').endswith('test_sdk_smoke')]; assert len(probes)==5 and len(cases)>=101 and any(c.get('name')=='test_parity' for c in cases) and not any(c.find('skipped') is not None for c in cases), 'missing or skipped test'"
       - run: uv run --no-sync pip-audit --local

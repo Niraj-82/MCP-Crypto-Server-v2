@@ -11,8 +11,9 @@ import httpx2
 import pytest
 from jsonschema import validate  # type: ignore[import-untyped]
 from mcp import Client, StdioServerParameters, types
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from mcp_crypto.runtime.asgi import loopback
+from mcp_crypto.runtime.asgi import App, loopback
 
 pytestmark = pytest.mark.asyncio
 MARKET = {"base_id": "BTC", "quote_id": "USD"}
@@ -47,13 +48,35 @@ class Bearer(httpx2.Auth):
         yield request
 
 
+class InterruptOnce:
+    def __init__(self, app: ASGIApp):
+        self.app = app
+        self.interrupted = asyncio.Event()
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or self.interrupted.is_set():
+            await self.app(scope, receive, send)
+            return
+
+        async def pause(event: Message) -> None:
+            if event["type"] == "http.response.body":
+                await asyncio.Event().wait()
+            await send(event)
+
+        await self.app(scope, receive, pause)
+        self.interrupted.set()
+
+
 @asynccontextmanager
-async def local() -> AsyncIterator[tuple[str, str]]:
+async def local(interrupt: bool = False) -> AsyncIterator[tuple[str, str]]:
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen(64)
         port = listener.getsockname()[1]
         server, token = loopback(port)
+        if interrupt:
+            assert isinstance(server.config.app, App)
+            server.config.app = InterruptOnce(server.config.app)
         task = asyncio.create_task(server.serve(sockets=[listener]))
         try:
             async with asyncio.timeout(8):
@@ -214,3 +237,37 @@ async def test_stalled_stdin() -> None:
         if process.returncode is None:
             process.kill()
             await process.wait()
+
+
+async def test_http_interrupted_replay() -> None:
+    async with local(interrupt=True) as (url, secret):
+        headers = {
+            "Authorization": "Bearer " + secret,
+            "Mcp-Protocol-Version": "2026-07-28",
+            "Mcp-Method": "tools/call",
+            "Mcp-Name": "compare_quotes",
+            "Accept": "application/json, text/event-stream",
+        }
+        body = {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+                "name": "compare_quotes",
+                "arguments": COMPARE,
+                "_meta": {
+                    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                    "io.modelcontextprotocol/clientCapabilities": {},
+                },
+            },
+        }
+        async with httpx.AsyncClient(trust_env=False, timeout=5) as raw:
+            async with raw.stream("POST", url + "/mcp", json=body, headers=headers) as first:
+                assert first.status_code == 200
+            reply = await raw.post(url + "/mcp", json={**body, "id": 2}, headers=headers)
+            assert reply.status_code == 200
+            assert reply.json()["id"] == 2
+            assert (
+                reply.json()["result"]["structuredContent"]["result"]["data"]["range_bps"]
+                == "198.02"
+            )
