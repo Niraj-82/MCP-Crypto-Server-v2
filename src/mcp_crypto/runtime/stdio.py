@@ -44,9 +44,20 @@ async def serve(
     running: dict[int | str, asyncio.Task[None]] = {}
     lock = asyncio.Lock()
 
+    owner = asyncio.current_task()
+    assert owner is not None
+
     async def send(status: int, data: bytes) -> None:
         async with lock:
-            await write(data + b"\n")
+            if not gate.ready:
+                return
+            try:
+                await write(data + b"\n")
+            except BaseException:
+                # A partial line makes the channel unusable. Stop before another writer.
+                gate.ready = False
+                owner.cancel()
+                raise
 
     async def handle(body: dict[str, Any], key: int | str) -> None:
         try:
@@ -86,16 +97,31 @@ async def serve(
                 task.cancel()
         finally:
             if running:
-                await asyncio.wait(running.values(), timeout=5)
+                _, pending = await asyncio.wait(running.values(), timeout=5)
+                for task in pending:
+                    task.cancel()
             gate.ready = False
 
 
-def write_all(data: bytes) -> None:
-    while data:
-        written = os.write(1, data)
+async def read_pipe(size: int) -> bytes:
+    while True:
+        try:
+            return os.read(0, size)
+        except BlockingIOError:
+            await asyncio.sleep(0.005)
+
+
+async def write_pipe(data: bytes) -> None:
+    view = memoryview(data)
+    while view:
+        try:
+            written = os.write(1, view)
+        except BlockingIOError:
+            await asyncio.sleep(0.005)
+            continue
         if not written:
             raise BrokenPipeError
-        data = data[written:]
+        view = view[written:]
 
 
 async def main() -> None:
@@ -104,14 +130,9 @@ async def main() -> None:
 
         for fd in (0, 1):
             msvcrt.setmode(fd, os.O_BINARY)
-
-    async def read(size: int) -> bytes:
-        return await asyncio.to_thread(os.read, 0, size)
-
-    async def write(data: bytes) -> None:
-        await asyncio.to_thread(write_all, data)
-
-    await serve(Gateway(load(), LocalGrants()), read, write)
+    for fd in (0, 1):
+        os.set_blocking(fd, False)
+    await serve(Gateway(load(), LocalGrants()), read_pipe, write_pipe)
 
 
 if __name__ == "__main__":

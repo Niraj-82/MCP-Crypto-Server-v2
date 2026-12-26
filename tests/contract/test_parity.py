@@ -193,3 +193,24 @@ async def test_raw_stdio() -> None:
         if process.returncode is None:
             process.kill()
             await process.wait()
+
+
+async def test_stalled_stdin() -> None:
+    process = await asyncio.create_subprocess_exec(
+        sys.executable,
+        "-m",
+        "mcp_crypto.runtime.stdio",
+        stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    assert process.stdin and process.stdout
+    try:
+        process.stdin.write(b'{"jsonrpc":')
+        await process.stdin.drain()
+        assert await asyncio.wait_for(process.wait(), 10) == 0
+        assert await process.stdout.read() == b""
+    finally:
+        if process.returncode is None:
+            process.kill()
+            await process.wait()

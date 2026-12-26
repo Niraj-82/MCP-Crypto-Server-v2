@@ -220,6 +220,14 @@ async def test_disconnect() -> None:
     events.put_nowait({"type": "http.disconnect"})
     await asyncio.wait_for(task, 2)
     assert app.gate.active == 0 and not app.requests
+    events.put_nowait({"type": "http.request", "body": b'{"venue":"A"}'})
+    delivered: list[Message] = []
+
+    async def retry(event: Message) -> None:
+        delivered.append(event)
+
+    await app(scope(app, "/api/v2/list_markets"), events.get, retry)
+    assert delivered[0]["status"] == 200 and b"BTC" in delivered[1]["body"]
 
 
 async def test_error_redaction(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -406,3 +414,71 @@ async def test_cancel_and_reject() -> None:
 
     await app(req, disconnect, collect)
     assert events[0]["status"] == 400
+
+
+async def test_encoded_limit() -> None:
+    from datetime import timedelta
+
+    from mcp_crypto.domain.replay import Candle, CandleRow, Journal
+
+    j = load()
+    cp = j.checkpoint()
+    start = cp.event_horizon - timedelta(seconds=1)
+    end = start + timedelta(minutes=1000)
+    template = Candle(
+        venue="A",
+        native_id="BTCUSD",
+        open_at=start,
+        interval="1m",
+        open="1" * 38,
+        high="2" * 38,
+        low="1" * 38,
+        close="2" * 38,
+        base_volume="1" * 38,
+        quote_volume=None,
+        finalized=True,
+    )
+    rows = tuple(
+        CandleRow(
+            offset=i + 7,
+            logical_id=f"b{i}",
+            revision=1,
+            observed_at=end,
+            supersedes=None,
+            value=template.model_copy(update={"open_at": start + timedelta(minutes=i)}),
+        )
+        for i in range(1000)
+    )
+    cp = cp.model_copy(
+        update={"event_horizon": end, "evaluation_utc": end, "frontier_offset": 1006}
+    )
+    gate = Gateway(
+        Journal(rows=(*j.rows, *rows), checkpoints=(cp,), default="c4", digest="test"), Spy(GRANT)
+    )
+    body = {
+        "venue": "A",
+        "market": MARKET,
+        "interval": "1m",
+        "start": "2026-01-01T12:00:00Z",
+        "end": end.isoformat().replace("+00:00", "Z"),
+        "limit": 1000,
+    }
+
+    async def send(status: int, data: bytes) -> None:
+        assert status in (400, 413) and b"output_too_large" in data and len(data) < 1024
+
+    await gate.respond(body, send, tool="get_ohlcv")
+    meta = {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientCapabilities": {},
+    }
+    await gate.respond(
+        {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "tools/call",
+            "params": {"name": "get_ohlcv", "arguments": body, "_meta": meta},
+        },
+        send,
+    )
+    assert gate.active == 0
