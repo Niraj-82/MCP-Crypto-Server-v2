@@ -14,6 +14,10 @@ class FixtureError(ValueError):
     pass
 
 
+def reject_constant(value: str) -> None:
+    raise ValueError("nonfinite_number")
+
+
 def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result = {}
     for key, value in pairs:
@@ -30,7 +34,9 @@ def read(path: Path, digest: str, budget: int) -> tuple[Any, int]:
         raw = stream.read(budget + 1)
     if len(raw) > budget or sha256(raw).hexdigest() != digest:
         raise ValueError("invalid_digest")
-    return json.loads(raw.decode("utf8"), object_pairs_hook=unique), budget - len(raw)
+    return json.loads(
+        raw.decode("utf8"), object_pairs_hook=unique, parse_constant=reject_constant
+    ), budget - len(raw)
 
 
 def number(raw: object) -> int:

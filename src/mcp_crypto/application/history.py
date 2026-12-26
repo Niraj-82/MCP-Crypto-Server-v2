@@ -6,6 +6,7 @@ from typing import Self
 from pydantic import Field, model_validator
 
 from mcp_crypto.domain.identity import SECONDS, UTC, Id, Interval, Market, Model
+from mcp_crypto.domain.numbers import quantity
 from mcp_crypto.domain.replay import CandleRow, MappingRow, aligned, resolve
 
 from .ports import Grants, Reader, authorized
@@ -13,11 +14,13 @@ from .ports import Grants, Reader, authorized
 
 class ListMarkets(Model):
     venue: Id
+    position: int = Field(default=0, ge=0, le=50000)
     limit: int = Field(default=25, ge=1, le=100)
 
 
 class GetOHLCV(Model):
     venue: Id
+    position: int = Field(default=0, ge=0, le=50000)
     market: Market
     interval: Interval
     start: UTC
@@ -36,12 +39,14 @@ class GetOHLCV(Model):
 
 
 class MarketPage(Model):
+    remaining: bool = False
     markets: tuple[Market, ...]
     complete: bool
     reasons: tuple[str, ...]
 
 
 class CandlePage(Model):
+    remaining: bool = False
     rows: tuple[CandleRow, ...]
     covered: tuple[tuple[datetime, datetime], ...]
     gaps: tuple[tuple[datetime, datetime], ...]
@@ -67,13 +72,32 @@ def _list_markets(reader: Reader, intent: ListMarkets) -> MarketPage:
     if len({v.native_id for v in active}) != len(active):
         return MarketPage(markets=(), complete=False, reasons=("ambiguous_mapping",))
     markets = sorted({v.market for v in active}, key=lambda m: (m.base_id, m.quote_id))
+    markets = markets[intent.position :]
     reasons = () if 0 < len(markets) <= intent.limit else ("page_limit" if markets else "missing",)
-    return MarketPage(markets=tuple(markets[: intent.limit]), complete=not reasons, reasons=reasons)
+    return MarketPage(
+        remaining=len(markets) > intent.limit,
+        markets=tuple(markets[: intent.limit]),
+        complete=not reasons,
+        reasons=reasons,
+    )
 
 
 def get_ohlcv(reader: Reader, intent: GetOHLCV, grants: Grants | None = None) -> CandlePage:
     with authorized(grants, (intent.venue,)):
         return _get_ohlcv(reader, intent)
+
+
+def candle_key(row: CandleRow) -> tuple[object, ...]:
+    v = row.value
+    return (
+        v.native_id,
+        quantity(v.open),
+        quantity(v.high),
+        quantity(v.low),
+        quantity(v.close),
+        quantity(v.base_volume),
+        None if v.quote_volume is None else quantity(v.quote_volume),
+    )
 
 
 def _get_ohlcv(reader: Reader, intent: GetOHLCV) -> CandlePage:
@@ -90,7 +114,7 @@ def _get_ohlcv(reader: Reader, intent: GetOHLCV) -> CandlePage:
             or v.interval != intent.interval
             or not v.finalized
             or not intent.start <= v.open_at < intent.end
-            or v.open_at > cp.event_horizon
+            or cp.event_horizon - v.open_at < step
         ):
             continue
         matches = resolve(rows, v.venue, v.native_id, v.open_at)
@@ -105,7 +129,7 @@ def _get_ohlcv(reader: Reader, intent: GetOHLCV) -> CandlePage:
         if matches[0].market != intent.market:
             continue
         previous = bars.get(v.open_at)
-        if previous and previous.value != v:
+        if previous and candle_key(previous) != candle_key(row):
             return CandlePage(
                 rows=(),
                 covered=(),
@@ -113,20 +137,28 @@ def _get_ohlcv(reader: Reader, intent: GetOHLCV) -> CandlePage:
                 complete=False,
                 reasons=("conflicting_candle",),
             )
-        bars[v.open_at] = row
-    times = sorted(bars)[: intent.limit]
+        if previous is None or previous.offset < row.offset:
+            bars[v.open_at] = row
+    all_times = sorted(bars)
+    times = all_times[intent.position : intent.position + intent.limit]
+    remaining = len(all_times) > intent.position + intent.limit
     gaps = []
     covered = []
     cursor = intent.start
-    for start in times:
+    returned = set(times)
+    for start in all_times:
         if start > cursor:
             gaps.append((cursor, start))
         cursor = start + step
-        covered.append((start, cursor))
+        if start in returned:
+            covered.append((start, cursor))
     if cursor < intent.end:
         gaps.append((cursor, intent.end))
-    reasons = ("page_limit",) if len(bars) > intent.limit else ("incomplete",) if gaps else ()
+    reasons: tuple[str, ...] = ("page_limit",) if remaining else ()
+    if gaps:
+        reasons += ("incomplete",)
     return CandlePage(
+        remaining=remaining,
         rows=tuple(bars[t] for t in times),
         covered=tuple(covered),
         gaps=tuple(gaps),

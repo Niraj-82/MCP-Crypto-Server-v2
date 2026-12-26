@@ -4,10 +4,17 @@ See [progress](docs/PROGRESS.md) for current scope and [traceability](docs/stage
 
 ## Offline execution
 
-The package marker __init__.py has no entry point. A caller loads a Journal, constructs a typed intent and calls an application function with the Reader and optional local Grants. Authorization wraps the read and delivery. Results are internal models.
+The package marker __init__.py is inert. Use runtime/stdio.py for the default local entry point or runtime/asgi.py for explicit loopback. A caller loads a Journal, constructs a typed intent and calls an application function with the Reader and optional local Grants. Authorization wraps the read and delivery. Results are internal models.
 
 ```mermaid
 flowchart LR
+  Stdio --> Gateway
+  Loopback --> Gateway
+  Gateway --> MCP
+  Gateway --> Service
+  MCP --> Service
+  Service --> queries
+  Service --> history
   Caller --> fixture.load
   fixture.load --> config
   fixture.load --> Journal
@@ -37,6 +44,20 @@ flowchart LR
 |application/ports.py|Re-exports Reader. Grant, Grants and authorized guard access and delivery with Denied on failure.|domain/test_queries.py|
 |application/queries.py|compare_quotes and get_ticker accept CompareQuotes and GetTicker. Use select, quality, alignment and numeric helpers for Result, Comparison and Receipt.|domain/test_queries.py|
 |application/history.py|list_markets and get_ohlcv accept ListMarkets and GetOHLCV. Resolve mappings and aligned candles into MarketPage and CandlePage.|domain/test_queries.py|
+
+## Stage 2 boundaries
+
+|File|Responsibility|Tests under tests/|
+|---|---|---|
+|interfaces/rest.py|Service binds the four typed inputs to queries and history. Cursor signs scoped positions. Output validates closed projections and safe failures.|contract/test_parity.py, fault/test_perimeter.py|
+|interfaces/mcp.py|SDK Server registration, modern dispatch, discovery, mirrors and structured/text result pair. Uses Service.|protocol/test_wire.py, contract/test_parity.py|
+|runtime/config.py|LocalGrants fixes the synthetic A/B partition and epoch alongside the manifest pin.|fault/test_perimeter.py|
+|runtime/gateway.py|Bounded duplicate-free JSON, admission, deadlines, response leases and final grant check. Owns SDK and Service.|fault/test_perimeter.py|
+|runtime/stdio.py|Bounded LF framing, concurrent request IDs, cancellation and serialized stdout.|protocol/test_wire.py, contract/test_parity.py|
+|runtime/asgi.py|loopback creates a local Uvicorn server and separate secret. App validates perimeter, routes to Gateway and observes disconnects and lifespan.|fault/test_perimeter.py, protocol/test_wire.py|
+|runtime/metrics.py|Finite method, route and status labels.|fault/test_perimeter.py|
+
+See [Stage 2 plan](docs/stage2/plan.md) for A01–02, A13 and gate mapping. Applications use verified fixture checkpoints. No live provider is installed.
 
 ## Verification and legacy
 

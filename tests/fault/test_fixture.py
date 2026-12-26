@@ -30,7 +30,18 @@ def test_offline(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.mark.parametrize(
     "fault",
     [
+        "bad_start",
+        "bad_end",
+        "mapping_ids",
+        "empty",
+        "bad_offset",
+        "deleted",
+        "effective",
+        "tombstone",
         "digest",
+        "valid_digest_truncation",
+        "valid_digest_oversize",
+        "nonfinite",
         "missing",
         "truncated",
         "duplicate",
@@ -62,6 +73,22 @@ def test_corruption(tmp_path: Path, fault: str) -> None:
     elif fault == "oversize":
         s.write_bytes(b" " * (16 * 1024 * 1024))
     else:
+        if fault == "bad_start":
+            manifest["segments"][0]["first"] = "2"
+        if fault == "bad_end":
+            manifest["segments"][0]["last"] = "5"
+        if fault == "mapping_ids":
+            manifest["mapping_versions"] = []
+        if fault == "empty":
+            rows = []
+        if fault == "bad_offset":
+            rows[0]["offset"] = "0"
+        if fault == "deleted":
+            rows[0]["deleted"] = True
+        if fault == "effective":
+            rows[0]["effective_at"] = "bad"
+        if fault == "tombstone":
+            rows[0].update(kind="tombstone", target_family="mapping")
         if fault == "schema":
             manifest["schema"] = 2
         if fault == "path":
@@ -83,6 +110,16 @@ def test_corruption(tmp_path: Path, fault: str) -> None:
         m.write_bytes(json.dumps(manifest).encode())
         if fault == "duplicate":
             m.write_bytes(b'{"schema":1,' + m.read_bytes()[1:])
+        digest = sha256(m.read_bytes()).hexdigest()
+    if fault.startswith("valid_digest") or fault == "nonfinite":
+        if fault == "valid_digest_truncation":
+            s.write_bytes(s.read_bytes()[:-2])
+        elif fault == "valid_digest_oversize":
+            s.write_bytes(s.read_bytes() + b" " * (16 * 1024 * 1024))
+        else:
+            s.write_bytes(b"[NaN]")
+        manifest["segments"][0]["sha256"] = sha256(s.read_bytes()).hexdigest()
+        m.write_bytes(json.dumps(manifest).encode())
         digest = sha256(m.read_bytes()).hexdigest()
     with pytest.raises(FixtureError, match="^fixture_invalid$"):
         verify(root, digest)

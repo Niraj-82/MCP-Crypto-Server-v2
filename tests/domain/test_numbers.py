@@ -14,6 +14,9 @@ def test_invalid(raw: object) -> None:
 
 
 def test_exact() -> None:
+    assert price("0" * 56 + "1") == 1
+    with pytest.raises(ValueError):
+        price("0" * 57 + "1")
     assert quantity("0.000") == 0
     assert price("9" * 38) == 10**38 - 1
     assert price("0.000000000000000001") == Fraction(1, 10**18)

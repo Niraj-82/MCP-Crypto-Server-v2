@@ -4,7 +4,7 @@ Read this file, [REPO_MAP.md](REPO_MAP.md) and [docs/PROGRESS.md](docs/PROGRESS.
 
 ## Boundaries
 
-- Check `git status -sb` and the lock digest against acceptance before implementation. Work on `v2/stage-0` only. Preserve unrelated edits. Commit verified, scoped changes when authorized. No main changes, merges, releases or pushes without separate approval. Stage 2 requires owner approval.
+- Check `git status -sb` and the lock digest against acceptance before implementation. Work on `v2/stage-0` only. Preserve unrelated edits. Commit verified, scoped changes when authorized. No main changes, merges, releases or pushes without separate approval. Stage 2 is authorized. Stage 3 requires owner approval.
 - Private FZ1 governs. Start with `architecture/freeze/Freeze_05` (record), `Freeze_03` (gates) and `Freeze_04` (roadmap). Consult `architecture/current/Final_03` through `Final_11` by topic. Preserve the freeze and document discrepancies. Keep legacy v1 isolated.
 - Keep domain logic pure, application queries behind typed ports and fixture I/O in the adapter. Synthetic offline data only. No venue calls, live services, distribution or credentials in code or evidence.
 - Verify pinned manifests, byte limits and journal integrity before reads. Preserve exact bounded arithmetic, UTC, source identity, original receipts and decision horizons. Respect corrections, tombstones, explicit gaps and unavailable outcomes. Never fall back to stale rows.
@@ -17,8 +17,8 @@ Use Python 3.12, strict mypy, Ruff and pytest strict async mode. Preserve uv.loc
 ```sh
 uv lock --check
 uv sync --frozen --extra protocol
-uv run --no-sync ruff check src tests/contract tests/domain tests/fault
-uv run --no-sync ruff format --check src tests/contract tests/domain tests/fault
+uv run --no-sync ruff check src tests/protocol tests/contract tests/domain tests/fault
+uv run --no-sync ruff format --check src tests/protocol tests/contract tests/domain tests/fault
 uv run --no-sync mypy
 uv run --no-sync pytest -W error
 ```

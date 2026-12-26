@@ -102,8 +102,60 @@ def test_history() -> None:
     )
     j = Journal(rows=(*j.rows, *rows), checkpoints=(updated,), default="c4", digest="test")
     result = get_ohlcv(j, q)
+    from mcp_crypto.interfaces.rest import Service
+    from mcp_crypto.runtime.config import LocalGrants
+
+    grants = LocalGrants()
+    service = Service(j, grants)
+    request = {**q.model_dump(mode="json", exclude={"position"}), "limit": 1}
+    first_page = service.execute("get_ohlcv", request, grants.current())["result"]["data"]
+    assert first_page["rows"][0]["offset"] == "7"
+    second_page = service.execute(
+        "get_ohlcv", {**request, "cursor": first_page["next_cursor"]}, grants.current()
+    )["result"]["data"]
+    assert second_page["rows"][0]["offset"] == "9" and second_page["next_cursor"] is None
     assert not result.complete and len(result.rows) == 2
     assert result.gaps == ((start + timedelta(minutes=1), start + timedelta(minutes=2)),)
+
+    assert get_ohlcv(j, q.model_copy(update={"end": start + timedelta(minutes=1)})).complete
+    with pytest.raises(ValidationError):
+        GetOHLCV(venue="A", market=PAIR, interval="1m", start=end, end=end)
+    for bad in ({"open_at": start + timedelta(seconds=1)}, {"high": "1"}, {"low": "3"}):
+        with pytest.raises(ValidationError):
+            Candle.model_validate({**v.model_dump(), **bad})
+    assert (
+        get_ohlcv(j, q.model_copy(update={"market": Market(base_id="ETH", quote_id="USD")})).rows
+        == ()
+    )
+    missing = rows[0].model_copy(update={"value": v.model_copy(update={"native_id": "unknown"})})
+    assert get_ohlcv(
+        j.model_copy(update={"rows": (*j.rows[:6], missing, *rows[1:])}), q
+    ).reasons == ("unknown_mapping",)
+    step = timedelta(minutes=1)
+    early = updated.model_copy(update={"event_horizon": end - timedelta(seconds=1)})
+    assert len(get_ohlcv(j.model_copy(update={"checkpoints": (early,)}), q).rows) == 1
+    assert get_ohlcv(j, q.model_copy(update={"limit": 1})).reasons == ("page_limit", "incomplete")
+    assert len(get_ohlcv(j, q.model_copy(update={"end": start + 2 * step})).rows) == 1
+    first = rows[0]
+    duplicate = first.model_copy(
+        update={"offset": 10, "logical_id": "copy", "value": v.model_copy(update={"close": "2.00"})}
+    )
+    cp10 = updated.model_copy(update={"frontier_offset": 10})
+    copy = Journal(rows=(*j.rows, duplicate), checkpoints=(cp10,), default="c4", digest="test")
+    assert get_ohlcv(copy, q).rows[0].offset == 10
+    conflict = duplicate.model_copy(update={"value": v.model_copy(update={"close": "3"})})
+    assert get_ohlcv(copy.model_copy(update={"rows": (*j.rows, conflict)}), q).reasons == (
+        "conflicting_candle",
+    )
+    leading = rows[1].model_copy(
+        update={"value": rows[1].value.model_copy(update={"finalized": True})}
+    )
+    missing = first.model_copy(update={"value": v.model_copy(update={"finalized": False})})
+    page = get_ohlcv(
+        j.model_copy(update={"rows": (*j.rows[:6], missing, leading, rows[2])}),
+        q.model_copy(update={"limit": 1}),
+    )
+    assert page.gaps == ((start, start + step),) and page.reasons == ("page_limit", "incomplete")
 
 
 def test_chain_denial() -> None:

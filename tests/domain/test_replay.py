@@ -199,3 +199,40 @@ def test_unit_mismatch_blocks_older_quote() -> None:
     assert result.reasons == ("unit_mismatch",)
     assert result.receipt.excluded == (("A", "unit_mismatch"),)
     assert [row.offset for row in result.receipt.selected] == [6]
+
+
+def test_identity_and_checkpoint_refusals() -> None:
+    from pydantic import ValidationError
+
+    from mcp_crypto.domain.identity import utc
+    from mcp_crypto.domain.replay import reduce_rows
+
+    j = load()
+    mapping = j.rows[0]
+    assert isinstance(mapping, MappingRow)
+    with pytest.raises(ValueError):
+        utc("2026-01-01 00:00:00Z")
+    with pytest.raises(ValueError):
+        utc("2026-01-01T00:00:00")
+    with pytest.raises(ValidationError):
+        Market(base_id="BTC", quote_id="BTC")
+    with pytest.raises(ValidationError):
+        type(mapping.value).model_validate(
+            {**mapping.value.model_dump(), "effective_until": mapping.value.effective_from}
+        )
+    with pytest.raises(ValueError):
+        reduce_rows((mapping.model_copy(update={"logical_id": "wrong"}),))
+    with pytest.raises(ValueError):
+        reduce_rows((mapping.model_copy(update={"revision": 2}),))
+    with pytest.raises(ValidationError):
+        Journal(rows=j.rows, checkpoints=j.checkpoints, default="invalid", digest="test")
+    with pytest.raises(ValueError):
+        j.prefix(j.checkpoint().model_copy(update={"frontier_offset": 2}))
+    quote = j.rows[2]
+    assert isinstance(quote, QuoteRow)
+    for updates in ({"metric": "mid"}, {"bid": "10"}, {"bid": "10", "ask": "11"}):
+        with pytest.raises(ValidationError):
+            type(quote.value).model_validate({**quote.value.model_dump(), **updates})
+    missing = quote.model_copy(update={"value": quote.value.model_copy(update={"event_at": None})})
+    modified = j.model_copy(update={"rows": (*j.rows[:2], missing, *j.rows[3:])})
+    assert compare(modified, "c4").reasons == ("clock_unknown",)
