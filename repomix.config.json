@@ -1,0 +1,25 @@
+{
+  "include": [
+    "src/mcp_crypto/**/*.py",
+    "src/mcp_crypto/fixtures/synthetic/*.json",
+    "tests/{contract,domain,fault}/**/*.py",
+    "scripts/stage0/guard/sitecustomize.py",
+    "pyproject.toml"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "**/{.venv,venv,env,cache,caches,private,archive,archives,reports,generated,legacy,credentials,secrets}/**",
+      "**/{.env*,*credential*,*secret*,*token*,*password*,*.key,*.pem,*.p12,*.zip,*.tar*,*.gz,*.exe,*.dll,*.bin}"
+    ]
+  },
+  "output": {
+    "filePath": ".repomix/context.md",
+    "style": "markdown",
+    "compress": true,
+    "git": { "sortByChanges": false }
+  },
+  "security": { "enableSecurityCheck": true },
+  "tokenCount": { "encoding": "o200k_base" }
+}

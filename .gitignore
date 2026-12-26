@@ -124,3 +124,8 @@ dmypy.json
 *.log
 
 !.python-version
+
+# Local repository context
+/.repomix/
+/repo-context.md
+/repomix-output.*

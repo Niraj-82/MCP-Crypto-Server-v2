@@ -1,0 +1,53 @@
+# Repository map
+
+See [progress](docs/PROGRESS.md) for current scope and [traceability](docs/stage1/traceability.md) for individual gate cases. Paths below start at src/mcp_crypto unless specified. pyproject.toml defines the wheel, optional protocol dependencies and test discovery. uv.lock pins the environment.
+
+## Offline execution
+
+The package marker __init__.py has no entry point. A caller loads a Journal, constructs a typed intent and calls an application function with the Reader and optional local Grants. Authorization wraps the read and delivery. Results are internal models.
+
+```mermaid
+flowchart LR
+  Caller --> fixture.load
+  fixture.load --> config
+  fixture.load --> Journal
+  Caller --> queries
+  Caller --> history
+  queries --> ports
+  history --> ports
+  ports --> Reader
+  Journal -. implements .-> Reader
+  queries --> replay
+  history --> replay
+  replay --> quality
+  quality --> identity
+  quality --> numbers
+```
+
+|File|Responsibility and interfaces|Tests under tests/|
+|---|---|---|
+|runtime/config.py|ROOT, MANIFEST_SHA256 and MAX_BYTES anchor fixture verification.|fault/test_fixture.py|
+|fixtures/synthetic/manifest.json|Generation and segment integrity metadata.|fault/test_fixture.py|
+|fixtures/synthetic/segment-1.json|Synthetic mapping, quote and candle records.|domain/test_replay.py, test_queries.py|
+|adapters/fixture.py|load → verify → read and row. Decode bounded files, reject duplicate keys and construct Journal or raise FixtureError.|fault/test_fixture.py|
+|domain/identity.py|Model, Market, Instrument, native IDs, intervals and utc validation.|domain/test_replay.py, test_quality.py|
+|domain/numbers.py|quantity and price parse bounded values. midpoint and range_bps use Fraction. display rounds for presentation.|domain/test_numbers.py|
+|domain/quality.py|Observation and Checkpoint. quality evaluates freshness and clock evidence. alignment checks comparability. Uses identity and numbers.|domain/test_quality.py|
+|domain/replay.py|Candle, MappingRow, QuoteRow, CandleRow and Journal. identity and reduce_rows handle revisions. resolve and select apply mapping and visibility rules. Reader defines the read interface. Uses identity, numbers and quality.|domain/test_replay.py|
+|application/ports.py|Re-exports Reader. Grant, Grants and authorized guard access and delivery with Denied on failure.|domain/test_queries.py|
+|application/queries.py|compare_quotes and get_ticker accept CompareQuotes and GetTicker. Use select, quality, alignment and numeric helpers for Result, Comparison and Receipt.|domain/test_queries.py|
+|application/history.py|list_markets and get_ohlcv accept ListMarkets and GetOHLCV. Resolve mappings and aligned candles into MarketPage and CandlePage.|domain/test_queries.py|
+
+## Verification and legacy
+
+- tests/contract/test_sdk_smoke.py runs sdk_probe.py for protocol feasibility. scripts/stage0/guard/sitecustomize.py guards offline execution. tests/fault/test_lifetime.py covers cleanup. The Stage 0 workflow runs these alongside domain and fault checks.
+- Legacy v1 uses root tests/test_*.py and tests/conftest.py. See [compatibility](docs/compatibility.md) and [baseline](docs/baseline.md).
+- Private FZ1 current documents by prefix. Final_03 decisions, 04 system boundaries, 05 interfaces, 06 algorithms, 07 contracts, 08 failure cases, 09 security, 10 verification and 11 traceability. Use Freeze_03 for gates and Freeze_04 for sequencing.
+
+### Legacy paths from repository root
+
+- server.py wires routers, rate limiting, error handlers and metrics. config.py defines Settings. models/request_models.py and models/response_models.py define endpoint schemas. See test_error_handling.py and test_metrics.py.
+- routers/historical.py serves OHLCV and calls analytics/indicators.py for sma and ema. See test_historical.py.
+- routers/real_time.py handles ticker, book and trades plus realtime/websocket_handler.py stream_prices. See test_real_time.py.
+- routers/utils.py handles discovery, status, validation and analytics/portfolio.py calculate_portfolio_value. See test_portfolio.py.
+- services/exchange_client.py provides ExchangeClient. validation_service.py checks exchanges and symbols. cache_service.py provides Cache (test_cache.py). rate_limit_service.py provides RateLimiter. metrics.py records observe_request.
