@@ -59,6 +59,19 @@ flowchart LR
 
 See [Stage 2 plan](docs/stage2/plan.md) for A01–02, A13 and gate mapping. Applications use verified fixture checkpoints. No live provider is installed.
 
+## Stage 3 controlled peer
+
+The [Stage 3 plan](docs/stage3/plan.md) and [source decision](docs/stage3/g7.md) govern the isolated test path. No exchange is enabled.
+
+|File|Responsibility|Tests|
+|---|---|---|
+|application/market_data.py|Immutable peer Key, Provider, Permit and typed failures.|contract/test_wire_counts.py|
+|adapters/live/transport.py|Fixed IPv4 loopback GET, one write per permit, bounded h11 response and explicit connection cleanup.|contract/test_wire_counts.py|
+|adapters/live/synthetic.py|Closed synthetic ticker and fixture provenance.|contract/test_wire_counts.py|
+|runtime/dispatch.py|Bounded queues, send ledger, spacing, retry credits and health epochs.|contract/test_wire_counts.py|
+|runtime/coordinator.py|One producer per key, waiter deadlines, grace, revocation and draining.|stateful/test_flights.py|
+|runtime/cache.py|Optional ordered observations with bounded cost and freshness checks.|performance/test_cache.py, stateful/test_flights.py|
+
 ## Verification and legacy
 
 - tests/contract/test_sdk_smoke.py runs sdk_probe.py for protocol feasibility. scripts/stage0/guard/sitecustomize.py guards offline execution. tests/fault/test_lifetime.py covers cleanup. The Stage 0 workflow runs these alongside domain and fault checks.

@@ -2,7 +2,7 @@
   "include": [
     "src/mcp_crypto/**/*.py",
     "src/mcp_crypto/fixtures/synthetic/*.json",
-    "tests/{protocol,contract,domain,fault}/**/*.py",
+    "tests/{protocol,contract,domain,fault,stateful,performance}/**/*.py",
     "scripts/stage0/guard/sitecustomize.py",
     "pyproject.toml"
   ],

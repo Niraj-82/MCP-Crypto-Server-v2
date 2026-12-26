@@ -17,8 +17,8 @@ Use Python 3.12, strict mypy, Ruff and pytest strict async mode. Preserve uv.loc
 ```sh
 uv lock --check
 uv sync --frozen --extra protocol
-uv run --no-sync ruff check src tests/protocol tests/contract tests/domain tests/fault
-uv run --no-sync ruff format --check src tests/protocol tests/contract tests/domain tests/fault
+uv run --no-sync ruff check src tests/protocol tests/contract tests/domain tests/fault tests/stateful tests/performance
+uv run --no-sync ruff format --check src tests/protocol tests/contract tests/domain tests/fault tests/stateful tests/performance
 uv run --no-sync mypy
 uv run --no-sync pytest -W error
 ```
