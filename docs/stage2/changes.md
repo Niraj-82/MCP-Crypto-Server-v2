@@ -1,0 +1,10 @@
+# Stage 2 implementation
+
+- 307c7c0 introduced modern MCP via the locked SDK Server and per-request runner, a shared REST projection, explicit loopback and bounded stdio, finite metrics, the offline demo and CI discovery. G2 established SDK feasibility. The outer runtime owns framing and leases because SDK parsing alone cannot enforce the pre-decode byte cap.
+- 39ea9fd changed the Windows binary mode guard to sys.platform so Linux mypy can narrow the branch. Windows behavior is identical. The [first matrix](https://github.com/Niraj-82/MCP-Crypto-Server-v2/actions/runs/51906373178) passed Windows and stopped at Linux mypy. The [corrected matrix](https://github.com/Niraj-82/MCP-Crypto-Server-v2/actions/runs/51906620092) reruns both.
+- F-04 uses a half-open request window and requires the finalized close at or before the horizon. Equivalent numeric tokens deduplicate by exact quantities, preserving the highest offset. Conflicting values refuse. A gap and truncation produce both reasons. Continuations advance over available rows and gaps describe actual missing intervals.
+- F-06 rejects nonfinite constants before fixture validation. The 57-character lexical bound includes leading zeros. The independent 38-significant-digit and 18-place limits still apply. Valid-digest corruption tests recompute both segment and manifest hashes.
+- F-07 injects current grants at both interfaces. Projection uses closed models and explicit fields. Comparison arithmetic remains in Stage 1. The wire exposes two-place range_bps and keeps Fraction and exact_bps internal.
+- 9099b74 uses nonblocking pipes to enforce fragmented input deadlines and retain the write lease through the physical write. Added a stalled subprocess, oversized 1,000-bar output and a post-disconnect retry.
+- 3109249 added independent loopback MCP interruption and fresh-ID replay verification. The final CI sentinel requires 101 tests.
+- No lock, synthetic data, frozen specification or legacy application changes. The existing workflow now collects protocol tests and requires the parity sentinel.

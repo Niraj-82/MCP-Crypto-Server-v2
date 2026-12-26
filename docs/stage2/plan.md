@@ -14,4 +14,4 @@ Critical path follows Freeze_04, Final_05–10 and the Stage 1 handoff. Settle c
 |T01–14, V12/16/17|runtime/config.py and metrics.py. Explicit local auth, fixed Host and Origin, reject legacy upgrades and retire HTTP routes. Finite labels and redacted errors.|fault/test_perimeter.py tests invalid credentials, canaries, 10,000 paths and cleanup. No live access.|
 |F-06, G6|adapters/fixture.py, fault/test_fixture.py, numeric tests, docs/local-demo.md, pyproject.toml and existing CI. Keep F-02, document F-01/05 by G6 and retain F-03 deadline.|Verify valid-digest corruption, no outbound access, clean locked OS matrix, no skips, ≥90% core branch coverage, mutations, advisory audit and Final_10 measurements. Record deviations and blockers.|
 
-Record changes, gates, contracts, security, traceability, risks, acceptance and handoff here. Maintain progress and map. Refresh local snapshot after stage completion. Stop before Stage 3.
+See [acceptance](acceptance.md) for outcomes and remaining limits. Stop before Stage 3.
