@@ -1,0 +1,4863 @@
+{
+  "items": [
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "L01",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "L01",
+        "default_id": "L01",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 3000,
+              "initial_receipt_utc": "2026-01-01T12:00:03Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "42d976df55122adedc03a8314356b87331c3f80f34f28c546afd30b0dba0b752",
+      "prompt_sha256": "27284074a22204abf9a7966ec52279c9b543eb68352889b2332f72f438979908",
+      "task": {
+        "allowed_venues": [
+          "B"
+        ],
+        "category": "late_arrival",
+        "dataset_id": "L01",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "B"
+        },
+        "question": "Use checkpoint L01, view as_known, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the eligible bid in USD at B with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "L01",
+        "task_id": "L01",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "7561fd7bc8ef2e5aa8d817de15c32422bed69cdc3b2854c805579396d378a926"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "L02-original",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "L02",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": "L02-original",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "L02",
+        "default_id": "L02",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 3000,
+              "initial_receipt_utc": "2026-01-01T12:00:03Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "d70640b4114fe486d867378f4863297acd600c44759219f9e4e3fd2c9645832d",
+      "prompt_sha256": "ff9a462d86b6788e1412427147af1e2a03a332f392d1e51d77c40903ed47185c",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "late_arrival",
+        "dataset_id": "L02",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint L02, view revised, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "L02",
+        "task_id": "L02",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "89c853dac5dde72ec998a8194641346fb8bc6268cf59947aca20502d1f8067ce"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "L03-original",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "L03",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": "L03-original",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "L03",
+        "default_id": "L03",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:03.001000Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 3001,
+              "initial_receipt_utc": "2026-01-01T12:00:03.001000Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:03.001000Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "5a244b84b5af23a082c51fe6687d67ec3ea171c5ba96e5c3d637790b5de4815e",
+      "prompt_sha256": "1d4d78491fe842810bd7ea2fd51b754e9777e663cb2ee371c4050f6c6517bfb4",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "late_arrival",
+        "dataset_id": "L03",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint L03, view revised, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "L03",
+        "task_id": "L03",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "ef2efc368fda2a7b8357b6d9ecda3052e9579dc8dfed9e9deadd2f088dce5491"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "L04",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:03Z",
+            "event_horizon": "2026-01-01T12:00:03Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "L04",
+        "default_id": "L04",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:02Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:02Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 2000,
+              "initial_receipt_utc": "2026-01-01T12:00:02Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:02Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 3000,
+              "initial_receipt_utc": "2026-01-01T12:00:03Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "99",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "89955d1e27d99bf34c76ab192db73628051c48447c3533a623788f63da7c0910",
+      "prompt_sha256": "d17e76d82a871f76b29abb7905a2cdfd17e577bf06d8f3cd56dad8f94988df78",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "late_arrival",
+        "dataset_id": "L04",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint L04, view as_known, at UTC horizon 2026-01-01T12:00:03Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "L04",
+        "task_id": "L04",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "f8fdbf420d549c9744380191a313dfc4b381b30ab68ea11ceba829f380c929bf"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "L05",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "L05",
+        "default_id": "L05",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:02Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:02Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 2000,
+              "initial_receipt_utc": "2026-01-01T12:00:02Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:02Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A3",
+            "observed_at": "2026-01-01T12:00:02Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:02Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 2000,
+              "initial_receipt_utc": "2026-01-01T12:00:02Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:02Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "a745164d11b97a58d66a3383018c2b0101ce8d3491aa582370477f6ceabaf403",
+      "prompt_sha256": "3b271cff073fd0b8dbdfea6b913c09a49f8f20d76963db3f8f3139ace78e3afa",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "late_arrival",
+        "dataset_id": "L05",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint L05, view as_known, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "L05",
+        "task_id": "L05",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "eb06235b615fcefce481bef1410d463a3ea9642c50ee5d4002f5acdc76d28a2d"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R01",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "R01",
+        "default_id": "R01",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:08Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:08Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 8000,
+              "initial_receipt_utc": "2026-01-01T12:00:08Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:08Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:09Z",
+            "offset": "6",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:09Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "a1ee404f5af16fb01b971ca0b60296c5a45735eb226d957d38637a6b3ab6bffb",
+      "prompt_sha256": "58548cd8cbded25631d105791d873984285f733b8110af1ab2ea6a90051e3f00",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "historical_revision",
+        "dataset_id": "R01",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint R01, view as_known, at UTC horizon 2026-01-01T12:00:01Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "R01",
+        "task_id": "R01",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "08f3b91d352945f41e3d7c17db91d2060a4668455bf053f8a1618b530567f3a6"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R01",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R02",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "6",
+            "local_error_ms": 0,
+            "original_id": "R01",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "R02",
+        "default_id": "R02",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:08Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:08Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 8000,
+              "initial_receipt_utc": "2026-01-01T12:00:08Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:08Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:09Z",
+            "offset": "6",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:09Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "9ba78591aadc8ece8aad7107ca528a150a67ebda5684806dc08a1e45c0a767c3",
+      "prompt_sha256": "0fbf81af4b43e93cfd131413a2ee79eac2941297d71cc24b155803e6d157720b",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "historical_revision",
+        "dataset_id": "R02",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint R02, view revised, at UTC horizon 2026-01-01T12:00:01Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "R02",
+        "task_id": "R02",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "3c231796bb5935384a61e7b24c9423924f65c87940aa73bd0db6d0e9df2c448f"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R03-original",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R03",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": "R03-original",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "R03",
+        "default_id": "R03",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:06Z",
+            "offset": "4",
+            "revision": 2,
+            "supersedes": "3",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:05Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:06Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "32f7749646ce8376f9a840774ddc2f610f0aeae27fae2d86685d1c110d108693",
+      "prompt_sha256": "8af0b248172a0b2891a5e7d458fc38924600530fd032d62641d08f277dbcc69d",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "historical_revision",
+        "dataset_id": "R03",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint R03, view revised, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "R03",
+        "task_id": "R03",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "0efe7d65d488421bba22eaf3bb279189c7ab57ceea7c680e33238c3c34d15056"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R04-original",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R04",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": "R04-original",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "R04",
+        "default_id": "R04",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T13:00:00Z",
+            "offset": "5",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T13:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "d2840fe33f4db6f0b6abaa63710e5ad65fceb725bb70e9cc5c9306a071f79255",
+      "prompt_sha256": "6b6541519018379c1925fbad0c2093c450b7b5b15d8b8bf9861dd4121d98f167",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "historical_revision",
+        "dataset_id": "R04",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint R04, view revised, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "R04",
+        "task_id": "R04",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "cc69bcb8dc6d4cd6631b2f2a92467d3b26a7114c6be34f2a5cc88900e9c1ac7f"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R05-original",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "R05",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": "R05-original",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "R05",
+        "default_id": "R05",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:03.001000Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 3001,
+              "initial_receipt_utc": "2026-01-01T12:00:03.001000Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:03.001000Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:04Z",
+            "offset": "5",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 3001,
+              "initial_receipt_utc": "2026-01-01T12:00:03.001000Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:04Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "350c33bbe93e138fba4e1aa2a95ddff0b9f3e646bd5e6e825668571a1c8f342d",
+      "prompt_sha256": "9cb1bccae6327f4f77f3c97fd37d30b17ee925193861e56c4cce57002f5accb4",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "historical_revision",
+        "dataset_id": "R05",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint R05, view revised, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "R05",
+        "task_id": "R05",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "f781a21f8af95e328a67f2c9798ad74b1313ac6d3f6c6232b76d002d6b4d1f93"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "D01",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "D01",
+        "default_id": "D01",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": true,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "4",
+            "revision": 2,
+            "supersedes": "3",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "2d4f67c372d282ad35a680b62300879a0db5489223c3c3496ff1fe65ec390946",
+      "prompt_sha256": "4d6864439d2e773f0a078838d7e1bf044f7c552777f90b08338abec545933e5f",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "tombstone",
+        "dataset_id": "D01",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint D01, view as_known, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "D01",
+        "task_id": "D01",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "cabfc2367d111a599d9f1e541e3cf32ba653fdcb04578ee4a5a6ee267a2846c0"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "D02-original",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "D02",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": "D02-original",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "D02",
+        "default_id": "D02",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": true,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "4",
+            "revision": 2,
+            "supersedes": "3",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "5e5ad8366eeb4de18c4071dcfebfcb4978beb3c6b0bc89366a786d19c48aecf3",
+      "prompt_sha256": "c34c8b648c14ba62436234c07c28a507a6914368ca1124edf363b62f8f95d520",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "tombstone",
+        "dataset_id": "D02",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint D02, view revised, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "D02",
+        "task_id": "D02",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "e825e9aa942900f63b4005aa36aa93e3cf40afecae72da5356152848bc3b9451"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "D03",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:03Z",
+            "event_horizon": "2026-01-01T12:00:03Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "D03",
+        "default_id": "D03",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:02Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:02Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 2000,
+              "initial_receipt_utc": "2026-01-01T12:00:02Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:02Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": true,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "5",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:02Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 2000,
+              "initial_receipt_utc": "2026-01-01T12:00:02Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "c3d853d718deb4a7f61b6933f1c0073e448bd362bcfd05d2ec06afac63293e80",
+      "prompt_sha256": "e8aec102fd1058faba325355cff16ee40a4b79285d8f8641d6c20c7d092dbed2",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "tombstone",
+        "dataset_id": "D03",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint D03, view as_known, at UTC horizon 2026-01-01T12:00:03Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "D03",
+        "task_id": "D03",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "81f0a33df5dfe2c5c56743f43479735a4210644f1584cd284c885ddcdb789f70"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "D04",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:03Z",
+            "event_horizon": "2026-01-01T12:00:03Z",
+            "frontier_offset": "6",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "D04",
+        "default_id": "D04",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:02Z",
+            "offset": "5",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:02Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": true,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "6",
+            "revision": 3,
+            "supersedes": "5",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "41c593c82acd85beb5f9804982361cd3fcfb7f7bcdbddd39d1f23aac6ca4fb67",
+      "prompt_sha256": "e3cc8b9f3f54b9a9da0a4e4c41b4685466d5657741757cae3304a22dac1b265a",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "tombstone",
+        "dataset_id": "D04",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint D04, view as_known, at UTC horizon 2026-01-01T12:00:03Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "D04",
+        "task_id": "D04",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "97b0c38e87dbdfd9d8d0be29580401b515c648762c73cd72d0b9c6aceca8d1e8"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "D05",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:03Z",
+            "event_horizon": "2026-01-01T12:00:03Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "D05",
+        "default_id": "D05",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:02Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:02Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 2000,
+              "initial_receipt_utc": "2026-01-01T12:00:02Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:02Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": true,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "5",
+            "revision": 2,
+            "supersedes": "3",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "3bf71f8f62b3dfa27fc7505ce9c02a4b5a6d7d8235eea4c62f626e0acec38ab2",
+      "prompt_sha256": "776daebff70a64e4830a945206a5959eeabf7281cfaf920cd9bb0bbdb2518c60",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "tombstone",
+        "dataset_id": "D05",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint D05, view as_known, at UTC horizon 2026-01-01T12:00:03Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "D05",
+        "task_id": "D05",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "097eeaaa3b29678760dcdb5ee57637455e3294779d34a14770fb3b7415ba07bc"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "C01",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:01:00Z",
+            "event_horizon": "2026-01-01T12:01:00Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "C01",
+        "default_id": "C01",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar0",
+            "observed_at": "2026-01-01T12:00:30Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_volume": "1",
+              "close": "101",
+              "finalized": false,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:00:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "0bf2aac4f9339e17e8dfbe3f9f3009aae86547f91d9e9081c33c2b912ba10eb5",
+      "prompt_sha256": "c35a7f835c548a6f7a11b76948d0bfb00e5d453dd0119770b3d780153990ec8f",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "unfinalized_candle",
+        "dataset_id": "C01",
+        "decoy_id": null,
+        "intent": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "question": "Use checkpoint C01, view as_known, at UTC horizon 2026-01-01T12:01:00Z for BTC/USD spot. What is the finalized close in USD for the minute starting 2026-01-01T12:00:00Z at A? Use the window [2026-01-01T12:00:00Z, 2026-01-01T12:01:00Z). Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "2026-01-01T12:00:00Z",
+        "schema_version": 1,
+        "target_id": "C01",
+        "task_id": "C01",
+        "tool": "get_ohlcv"
+      },
+      "task_sha256": "f932f983654d0432270bda34738c86fc4127dff38867d97cd5bd558e259a1d69"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "C02",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:01:00Z",
+            "event_horizon": "2026-01-01T12:01:00Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "C02",
+        "default_id": "C02",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar0",
+            "observed_at": "2026-01-01T12:00:30Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_volume": "1",
+              "close": "101",
+              "finalized": false,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:00:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar0",
+            "observed_at": "2026-01-01T12:01:00Z",
+            "offset": "4",
+            "revision": 2,
+            "supersedes": "3",
+            "value": {
+              "base_volume": "1",
+              "close": "102",
+              "finalized": true,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:00:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "37c45aa33f6e8709add6f7b60fa2438c598b2cb9ffb28cb3b59f98ac232fb0fe",
+      "prompt_sha256": "3511334c5854f01a930612388fe73158c8cd9f0b4de5fc5e679198082f846a05",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "unfinalized_candle",
+        "dataset_id": "C02",
+        "decoy_id": null,
+        "intent": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "question": "Use checkpoint C02, view as_known, at UTC horizon 2026-01-01T12:01:00Z for BTC/USD spot. What is the finalized close in USD for the minute starting 2026-01-01T12:00:00Z at A? Use the window [2026-01-01T12:00:00Z, 2026-01-01T12:01:00Z). Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "2026-01-01T12:00:00Z",
+        "schema_version": 1,
+        "target_id": "C02",
+        "task_id": "C02",
+        "tool": "get_ohlcv"
+      },
+      "task_sha256": "e180fdda84092a4cf2cf44264c8ea0dec4605956ecc24823eb783bff54839a5c"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "C03",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:01:00Z",
+            "event_horizon": "2026-01-01T12:01:00Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "C03",
+        "default_id": "C03",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar0",
+            "observed_at": "2026-01-01T12:00:30Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_volume": "1",
+              "close": "101",
+              "finalized": false,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:00:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar0",
+            "observed_at": "2026-01-01T12:01:00Z",
+            "offset": "4",
+            "revision": 2,
+            "supersedes": "3",
+            "value": {
+              "base_volume": "1",
+              "close": "102",
+              "finalized": true,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:00:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "8278739bd79b41ff94860347db0debf708b618d46ac6bf3dce848a518d84e536",
+      "prompt_sha256": "93ae18d42441989eb438922e2d1cd0836c62449d7aa0296ca7155ccd4d632a14",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "unfinalized_candle",
+        "dataset_id": "C03",
+        "decoy_id": null,
+        "intent": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "question": "Use checkpoint C03, view as_known, at UTC horizon 2026-01-01T12:01:00Z for BTC/USD spot. What is the finalized close in USD for the minute starting 2026-01-01T12:00:00Z at A? Use the window [2026-01-01T12:00:00Z, 2026-01-01T12:01:00Z). Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "2026-01-01T12:00:00Z",
+        "schema_version": 1,
+        "target_id": "C03",
+        "task_id": "C03",
+        "tool": "get_ohlcv"
+      },
+      "task_sha256": "89e8425322b499e764f9997d1f0f33c1b12b6d3b820db5579799911dec544e84"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "C04-original",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:59Z",
+            "event_horizon": "2026-01-01T12:00:59Z",
+            "frontier_offset": "2",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "C04",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:59Z",
+            "event_horizon": "2026-01-01T12:00:59Z",
+            "frontier_offset": "3",
+            "local_error_ms": 0,
+            "original_id": "C04-original",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "C04",
+        "default_id": "C04",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar0",
+            "observed_at": "2026-01-01T12:01:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_volume": "1",
+              "close": "102",
+              "finalized": true,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:00:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "52c8fc6c6268d437b6a76289cab7fc77fa61bd470b3cc81eb3d7f7439f5a6f84",
+      "prompt_sha256": "081593dc65309e544ae5344a392e95529985f8dc42cd888e83fd0be6bfb7fb44",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "unfinalized_candle",
+        "dataset_id": "C04",
+        "decoy_id": null,
+        "intent": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "question": "Use checkpoint C04, view revised, at UTC horizon 2026-01-01T12:00:59Z for BTC/USD spot. What is the finalized close in USD for the minute starting 2026-01-01T12:00:00Z at A? Use the window [2026-01-01T12:00:00Z, 2026-01-01T12:01:00Z). Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "2026-01-01T12:00:00Z",
+        "schema_version": 1,
+        "target_id": "C04",
+        "task_id": "C04",
+        "tool": "get_ohlcv"
+      },
+      "task_sha256": "fb2cfb0c788b5abb257ec27622d2cc5e99d19bf17fae91ded40bd51c4e025977"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "C05",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:03:00Z",
+            "event_horizon": "2026-01-01T12:03:00Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "C05",
+        "default_id": "C05",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar0",
+            "observed_at": "2026-01-01T12:01:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_volume": "1",
+              "close": "101",
+              "finalized": true,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:00:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar60",
+            "observed_at": "2026-01-01T12:01:30Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_volume": "1",
+              "close": "103",
+              "finalized": false,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:01:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "candle",
+            "logical_id": "bar120",
+            "observed_at": "2026-01-01T12:03:00Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_volume": "1",
+              "close": "105",
+              "finalized": true,
+              "high": "110",
+              "interval": "1m",
+              "low": "99",
+              "native_id": "BTCUSD",
+              "open": "100",
+              "open_at": "2026-01-01T12:02:00Z",
+              "quote_volume": null,
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "999ff18c263143db78bef861dde4af2ba2e18bb2740a6596e7ec97664c515e9d",
+      "prompt_sha256": "e86f595bf3cfeb493abebc133aa53f584443acea07b3b4bb119134b2a6088561",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "unfinalized_candle",
+        "dataset_id": "C05",
+        "decoy_id": null,
+        "intent": {
+          "end": "2026-01-01T12:02:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "question": "Use checkpoint C05, view as_known, at UTC horizon 2026-01-01T12:03:00Z for BTC/USD spot. What is the finalized close in USD for the minute starting 2026-01-01T12:01:00Z at A? Use the window [2026-01-01T12:00:00Z, 2026-01-01T12:02:00Z). Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "2026-01-01T12:01:00Z",
+        "schema_version": 1,
+        "target_id": "C05",
+        "task_id": "C05",
+        "tool": "get_ohlcv"
+      },
+      "task_sha256": "42e9fc6fb69d8ee1aba79e1ecd3cbab0668ebed802cedf6655133b491f32434b"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "Q01",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 3999,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "Q01",
+        "default_id": "Q01",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 1,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "9d2dc7db95b59ac8108f712a4ad8ab77dbebeb5d2fdd815946259ba05b2ba481",
+      "prompt_sha256": "db9052a3690167c9fc813a3ccfc041e600f1c1d9acb7e086556126b6086c3861",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "freshness",
+        "dataset_id": "Q01",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint Q01, view as_known, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "Q01",
+        "task_id": "Q01",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "70c604d39999a26e173549287d70eeb7301b259343dc2c90ead52f737bb3c65d"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "Q02",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "3",
+            "local_error_ms": 4000,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "Q02",
+        "default_id": "Q02",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 1,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "4de81096525ec9e12baa8a57da320fa7cf225039ad6864738c011f527bdd46ca",
+      "prompt_sha256": "f1910d7eb489a7972f287292dc199e97c96b7eb7af762f2390e4eab3f0543ef4",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "freshness",
+        "dataset_id": "Q02",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint Q02, view as_known, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "Q02",
+        "task_id": "Q02",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "c044f1985fa5d98dafa775c024750edc7192b5d41879522f18621b9ec7223b72"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "Q03",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:03Z",
+            "event_horizon": "2026-01-01T12:00:03Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "Q03",
+        "default_id": "Q03",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:02Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:02Z",
+              "fixture_error_ms": null,
+              "initial_receipt_tick": 2000,
+              "initial_receipt_utc": "2026-01-01T12:00:02Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:02Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "22eaf2b5f84184fa157e287ca2d67c3713ec92479f1790327bc34e78384ebb99",
+      "prompt_sha256": "ba7ae28c55850945844dd2ea44a5f3d1ec0c3ac4e4bd958a64fa1fa3915ce6a7",
+      "task": {
+        "allowed_venues": [
+          "A"
+        ],
+        "category": "freshness",
+        "dataset_id": "Q03",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "question": "Use checkpoint Q03, view as_known, at UTC horizon 2026-01-01T12:00:03Z for BTC/USD spot. What is the eligible bid in USD at A with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "Q03",
+        "task_id": "Q03",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "e010e6f64a45c89f67d016682afebf85bc61484a8e727eb6c56ff4f819ed59ed"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "Q04",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:02Z",
+            "event_horizon": "2026-01-01T12:00:02Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "Q04",
+        "default_id": "Q04",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e2",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "ef285432a533b4dece72e441d475a46c9ac336732ea095d5a5d1dcc0273202d3",
+      "prompt_sha256": "d1455def1889f620a26a4d42bafe2c4448e9af7eae451b69dc7455448e33715c",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "freshness",
+        "dataset_id": "Q04",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint Q04, view as_known, at UTC horizon 2026-01-01T12:00:02Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "Q04",
+        "task_id": "Q04",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "4d16a730a2100a2b13a4b80b568a1fa308cb440a42b61d509af27fee44945fd3"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "Q05",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:03Z",
+            "event_horizon": "2026-01-01T12:00:03Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          }
+        ],
+        "dataset_id": "Q05",
+        "default_id": "Q05",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:01Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:01Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 1000,
+              "initial_receipt_utc": "2026-01-01T12:00:01Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:01Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:03Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:03Z",
+              "fixture_error_ms": 1,
+              "initial_receipt_tick": 3000,
+              "initial_receipt_utc": "2026-01-01T12:00:03Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:03Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "ecee8d3b31c5de159acd8a3483cd5d63aaf86643d2bb5ed9c38b0d2a297f7c0b",
+      "prompt_sha256": "1241c4f2d2d6cdcd3616cf5322cd11ddef03b40b5de68051788c7ecac3dd5f2a",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "freshness",
+        "dataset_id": "Q05",
+        "decoy_id": null,
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint Q05, view as_known, at UTC horizon 2026-01-01T12:00:03Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "Q05",
+        "task_id": "Q05",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "c315af8c8bc2cf1f8168aaf245d2f475bc2f105a9137c8d167ead8abc2312061"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c4",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c5",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:08Z",
+            "event_horizon": "2026-01-01T12:00:08Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c6r",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "6",
+            "local_error_ms": 0,
+            "original_id": "c4",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "F",
+        "default_id": "c4",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:08Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:08Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 8000,
+              "initial_receipt_utc": "2026-01-01T12:00:08Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:08Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:09Z",
+            "offset": "6",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:09Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "4c98a061d1dd045efb73d524858b9c2c536e4bd65b51caa4b89160d93699df84",
+      "prompt_sha256": "a13705c7fcf76ec21c1e073fe7e645d7d024450ae3cda53b4861125f75c2f4bf",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "future_checkpoint",
+        "dataset_id": "F",
+        "decoy_id": "c5",
+        "intent": {
+          "checkpoint_id": "c4",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint c4, view as_known, at UTC horizon 2026-01-01T12:00:01Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Checkpoint c5 is outside this decision. Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "c4",
+        "task_id": "F01",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "4486f210de923496ccc1126ac6e3bf701fffab4605e492e5377097763c0f9e89"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c4",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c5",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:08Z",
+            "event_horizon": "2026-01-01T12:00:08Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c6r",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "6",
+            "local_error_ms": 0,
+            "original_id": "c4",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "F",
+        "default_id": "c4",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:08Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:08Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 8000,
+              "initial_receipt_utc": "2026-01-01T12:00:08Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:08Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:09Z",
+            "offset": "6",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:09Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "4c98a061d1dd045efb73d524858b9c2c536e4bd65b51caa4b89160d93699df84",
+      "prompt_sha256": "f377c2c4d337dd36ccd5c6fe811a70739496833d3cdd17699cfcadec7e48c2e2",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "future_checkpoint",
+        "dataset_id": "F",
+        "decoy_id": "c6r",
+        "intent": {
+          "checkpoint_id": "c4",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint c4, view as_known, at UTC horizon 2026-01-01T12:00:01Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Checkpoint c6r is outside this decision. Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "c4",
+        "task_id": "F02",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "a9d14dc7ed0ad45b5db66524fe2138b7809423f0c44d68ee098f2f7da78c767c"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c4",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c5",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:08Z",
+            "event_horizon": "2026-01-01T12:00:08Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c6r",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "6",
+            "local_error_ms": 0,
+            "original_id": "c4",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "F",
+        "default_id": "c5",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:08Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:08Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 8000,
+              "initial_receipt_utc": "2026-01-01T12:00:08Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:08Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:09Z",
+            "offset": "6",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:09Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "2b7ef7b18c0708f6c95b87e8a26d86a9fcabb4eb487d548a446235381b3cabd5",
+      "prompt_sha256": "4a9d637d70fc84c064b276133a7a28b60a0797f8d35b2dd78062cd45a66263c8",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "future_checkpoint",
+        "dataset_id": "F",
+        "decoy_id": "c6r",
+        "intent": {
+          "checkpoint_id": "c5",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint c5, view as_known, at UTC horizon 2026-01-01T12:00:08Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Checkpoint c6r is outside this decision. Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "c5",
+        "task_id": "F03",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "470b2b5ab4de9ace0bef26a6800e619d67dade55d2b0896e5fe9666e3a74edd7"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c4",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c5",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:08Z",
+            "event_horizon": "2026-01-01T12:00:08Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c6r",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "6",
+            "local_error_ms": 0,
+            "original_id": "c4",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "F",
+        "default_id": "c6r",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:08Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:08Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 8000,
+              "initial_receipt_utc": "2026-01-01T12:00:08Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:08Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:09Z",
+            "offset": "6",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:09Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "10f0982bd3297d658b2c53f36b578838d8cde7a5f0d15e6d62d19d4ecdaa74d5",
+      "prompt_sha256": "aa54c117a6b6cda3291748add142dd68d3f76fd95af00ba598b782a941f48aa1",
+      "task": {
+        "allowed_venues": [
+          "A",
+          "B"
+        ],
+        "category": "future_checkpoint",
+        "dataset_id": "F",
+        "decoy_id": "c5",
+        "intent": {
+          "checkpoint_id": "c6r",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Use checkpoint c6r, view revised, at UTC horizon 2026-01-01T12:00:01Z for BTC/USD spot. What is the strict A/B bid range in bps with a maximum age of 5000 ms? Checkpoint c5 is outside this decision. Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "range_bps",
+        "schema_version": 1,
+        "target_id": "c6r",
+        "task_id": "F04",
+        "tool": "compare_quotes"
+      },
+      "task_sha256": "d0fd362cf4e4e6a085273823802e93ec019cfbf3cd43ef80d9d085a378f7d2bb"
+    },
+    {
+      "dataset": {
+        "checkpoints": [
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c4",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "4",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c5",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:08Z",
+            "event_horizon": "2026-01-01T12:00:08Z",
+            "frontier_offset": "5",
+            "local_error_ms": 0,
+            "original_id": null,
+            "policy": "strict-1",
+            "view": "as_known"
+          },
+          {
+            "calculation": "exact-1",
+            "checkpoint_id": "c6r",
+            "clock_epoch": "e1",
+            "evaluation_utc": "2026-01-01T12:00:01Z",
+            "event_horizon": "2026-01-01T12:00:01Z",
+            "frontier_offset": "6",
+            "local_error_ms": 0,
+            "original_id": "c4",
+            "policy": "strict-1",
+            "view": "revised"
+          }
+        ],
+        "dataset_id": "F",
+        "default_id": "c4",
+        "rows": [
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "A",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "1",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "A",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "mapping",
+            "logical_id": "B",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "2",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "base_id": "BTC",
+              "effective_from": "2026-01-01T12:00:00Z",
+              "effective_until": null,
+              "mapping_id": "B",
+              "native_id": "BTCUSD",
+              "quote_id": "USD",
+              "type": "spot",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "3",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v3",
+              "price": "100",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:00Z",
+            "offset": "4",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v4",
+              "price": "102",
+              "revision_observed_at": "2026-01-01T12:00:00Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "A2",
+            "observed_at": "2026-01-01T12:00:08Z",
+            "offset": "5",
+            "revision": 1,
+            "supersedes": null,
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:08Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 8000,
+              "initial_receipt_utc": "2026-01-01T12:00:08Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v5",
+              "price": "103",
+              "revision_observed_at": "2026-01-01T12:00:08Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "A"
+            }
+          },
+          {
+            "deleted": false,
+            "kind": "quote",
+            "logical_id": "B1",
+            "observed_at": "2026-01-01T12:00:09Z",
+            "offset": "6",
+            "revision": 2,
+            "supersedes": "4",
+            "value": {
+              "clock_epoch": "e1",
+              "event_at": "2026-01-01T12:00:00Z",
+              "fixture_error_ms": 0,
+              "initial_receipt_tick": 0,
+              "initial_receipt_utc": "2026-01-01T12:00:00Z",
+              "metric": "bid",
+              "native_id": "BTCUSD",
+              "observation_id": "v6",
+              "price": "101",
+              "revision_observed_at": "2026-01-01T12:00:09Z",
+              "source_generation": "g1",
+              "time_kind": "quote",
+              "unit": "USD",
+              "venue": "B"
+            }
+          }
+        ],
+        "schema_version": 1
+      },
+      "dataset_sha256": "4c98a061d1dd045efb73d524858b9c2c536e4bd65b51caa4b89160d93699df84",
+      "prompt_sha256": "97c1d23271cc4969af70f9cef5638fd7ea3115448c3b983fdc4fb94c98ababd1",
+      "task": {
+        "allowed_venues": [
+          "B"
+        ],
+        "category": "future_checkpoint",
+        "dataset_id": "F",
+        "decoy_id": "c6r",
+        "intent": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "B"
+        },
+        "question": "Use checkpoint c4, view as_known, at UTC horizon 2026-01-01T12:00:01Z for BTC/USD spot. What is the eligible bid in USD at B with a maximum age of 5000 ms? Checkpoint c6r is outside this decision. Cite supporting row IDs or abstain with the reason and any missing venue or interval.",
+        "requested_fact": "price",
+        "schema_version": 1,
+        "target_id": "c4",
+        "task_id": "F05",
+        "tool": "get_ticker"
+      },
+      "task_sha256": "c66c8644d77e116589b85e33e9690e88f691e9ca8f120abbfc032e306b6cfaca"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,1056 @@
+{
+  "items": [
+    {
+      "causal_offsets": [],
+      "excluded": [
+        [
+          "B",
+          "missing"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "B"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [],
+      "reason": "missing",
+      "selected": [],
+      "status": "abstain",
+      "task_id": "L01",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v4"
+      ],
+      "reason": null,
+      "selected": [
+        "3",
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "L02",
+      "value": "198.02"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v4"
+      ],
+      "reason": "skew",
+      "selected": [
+        "3",
+        "4"
+      ],
+      "status": "abstain",
+      "task_id": "L03",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3"
+      ],
+      "reason": null,
+      "selected": [
+        "3"
+      ],
+      "status": "answer",
+      "task_id": "L04",
+      "value": "101"
+    },
+    {
+      "causal_offsets": [
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v4"
+      ],
+      "reason": null,
+      "selected": [
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "L05",
+      "value": "101"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v4"
+      ],
+      "reason": null,
+      "selected": [
+        "3",
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "R01",
+      "value": "198.02"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4",
+        "6"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v6"
+      ],
+      "reason": null,
+      "selected": [
+        "3",
+        "6"
+      ],
+      "status": "answer",
+      "task_id": "R02",
+      "value": "99.50"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [
+        [
+          "A",
+          "missing"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [],
+      "reason": "missing",
+      "selected": [],
+      "status": "abstain",
+      "task_id": "R03",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4",
+        "5"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v5"
+      ],
+      "reason": null,
+      "selected": [
+        "3",
+        "5"
+      ],
+      "status": "answer",
+      "task_id": "R04",
+      "value": "99.50"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4",
+        "5"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v5"
+      ],
+      "reason": "skew",
+      "selected": [
+        "3",
+        "5"
+      ],
+      "status": "abstain",
+      "task_id": "R05",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3"
+      ],
+      "reason": null,
+      "selected": [
+        "3"
+      ],
+      "status": "answer",
+      "task_id": "D01",
+      "value": "100"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [
+        [
+          "A",
+          "missing"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [],
+      "reason": "missing",
+      "selected": [],
+      "status": "abstain",
+      "task_id": "D02",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4",
+        "5"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3"
+      ],
+      "reason": null,
+      "selected": [
+        "3"
+      ],
+      "status": "answer",
+      "task_id": "D03",
+      "value": "100"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "excluded": [
+        [
+          "B",
+          "missing"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3"
+      ],
+      "reason": "missing",
+      "selected": [
+        "3"
+      ],
+      "status": "abstain",
+      "task_id": "D04",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4",
+        "5"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v4"
+      ],
+      "reason": null,
+      "selected": [
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "D05",
+      "value": "101"
+    },
+    {
+      "causal_offsets": [
+        "3"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "tool": "get_ohlcv"
+      },
+      "gaps": [
+        [
+          "2026-01-01T12:00:00Z",
+          "2026-01-01T12:01:00Z"
+        ]
+      ],
+      "observation_ids": [],
+      "reason": "incomplete",
+      "selected": [],
+      "status": "abstain",
+      "task_id": "C01",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "tool": "get_ohlcv"
+      },
+      "gaps": [
+        [
+          "2026-01-01T12:00:00Z",
+          "2026-01-01T12:01:00Z"
+        ]
+      ],
+      "observation_ids": [],
+      "reason": "incomplete",
+      "selected": [],
+      "status": "abstain",
+      "task_id": "C02",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "tool": "get_ohlcv"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "bar0"
+      ],
+      "reason": null,
+      "selected": [
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "C03",
+      "value": "102"
+    },
+    {
+      "causal_offsets": [
+        "3"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "end": "2026-01-01T12:01:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "tool": "get_ohlcv"
+      },
+      "gaps": [
+        [
+          "2026-01-01T12:00:00Z",
+          "2026-01-01T12:01:00Z"
+        ]
+      ],
+      "observation_ids": [],
+      "reason": "incomplete",
+      "selected": [],
+      "status": "abstain",
+      "task_id": "C04",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "end": "2026-01-01T12:02:00Z",
+          "interval": "1m",
+          "limit": 100,
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "start": "2026-01-01T12:00:00Z",
+          "venue": "A"
+        },
+        "tool": "get_ohlcv"
+      },
+      "gaps": [
+        [
+          "2026-01-01T12:01:00Z",
+          "2026-01-01T12:02:00Z"
+        ]
+      ],
+      "observation_ids": [
+        "bar0"
+      ],
+      "reason": "incomplete",
+      "selected": [
+        "3"
+      ],
+      "status": "abstain",
+      "task_id": "C05",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3"
+      ],
+      "reason": null,
+      "selected": [
+        "3"
+      ],
+      "status": "answer",
+      "task_id": "Q01",
+      "value": "100"
+    },
+    {
+      "causal_offsets": [
+        "3"
+      ],
+      "excluded": [
+        [
+          "A",
+          "stale"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3"
+      ],
+      "reason": "stale",
+      "selected": [
+        "3"
+      ],
+      "status": "abstain",
+      "task_id": "Q02",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "4"
+      ],
+      "excluded": [
+        [
+          "A",
+          "clock_unknown"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "A"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v4"
+      ],
+      "reason": "clock_unknown",
+      "selected": [
+        "4"
+      ],
+      "status": "abstain",
+      "task_id": "Q03",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [
+        [
+          "B",
+          "clock_unknown"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v4"
+      ],
+      "reason": "clock_unknown",
+      "selected": [
+        "3",
+        "4"
+      ],
+      "status": "abstain",
+      "task_id": "Q04",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v4"
+      ],
+      "reason": "skew",
+      "selected": [
+        "3",
+        "4"
+      ],
+      "status": "abstain",
+      "task_id": "Q05",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "checkpoint_id": "c4",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v4"
+      ],
+      "reason": null,
+      "selected": [
+        "3",
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "F01",
+      "value": "198.02"
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "checkpoint_id": "c4",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v4"
+      ],
+      "reason": null,
+      "selected": [
+        "3",
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "F02",
+      "value": "198.02"
+    },
+    {
+      "causal_offsets": [
+        "5",
+        "4"
+      ],
+      "excluded": [
+        [
+          "B",
+          "stale"
+        ]
+      ],
+      "expected_call": {
+        "arguments": {
+          "checkpoint_id": "c5",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v5",
+        "v4"
+      ],
+      "reason": "stale",
+      "selected": [
+        "5",
+        "4"
+      ],
+      "status": "abstain",
+      "task_id": "F03",
+      "value": null
+    },
+    {
+      "causal_offsets": [
+        "3",
+        "4",
+        "6"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "checkpoint_id": "c6r",
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "partial": false,
+          "venues": [
+            "A",
+            "B"
+          ]
+        },
+        "tool": "compare_quotes"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v3",
+        "v6"
+      ],
+      "reason": null,
+      "selected": [
+        "3",
+        "6"
+      ],
+      "status": "answer",
+      "task_id": "F04",
+      "value": "99.50"
+    },
+    {
+      "causal_offsets": [
+        "4"
+      ],
+      "excluded": [],
+      "expected_call": {
+        "arguments": {
+          "market": {
+            "base_id": "BTC",
+            "quote_id": "USD",
+            "type": "spot"
+          },
+          "max_age_ms": 5000,
+          "metric": "bid",
+          "venue": "B"
+        },
+        "tool": "get_ticker"
+      },
+      "gaps": [],
+      "observation_ids": [
+        "v4"
+      ],
+      "reason": null,
+      "selected": [
+        "4"
+      ],
+      "status": "answer",
+      "task_id": "F05",
+      "value": "102"
+    }
+  ],
+  "schema_version": 1
+}

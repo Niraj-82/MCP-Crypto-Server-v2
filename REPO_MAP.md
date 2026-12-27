@@ -72,6 +72,19 @@ The [Stage 3 plan](docs/stage3/plan.md) and [source decision](docs/stage3/g7.md)
 |runtime/coordinator.py|One producer per key, waiter deadlines, grace, revocation and draining.|stateful/test_flights.py|
 |runtime/cache.py|Optional ordered observations with bounded cost and freshness checks.|performance/test_cache.py, stateful/test_flights.py|
 
+## Temporal Agent Evaluation
+
+The [TAE-1 record](docs/tae/acceptance.md) covers offline, in-process checks. Paths here start at the repository root. Run tests/tae explicitly. The production wheel and default test discovery exclude this workstream.
+
+|File|Responsibility|
+|---|---|
+|evaluation/tae/fixtures/catalogue.json|Sealed tasks, timelines, checkpoints and public question text. Only Case.prompt is model-visible.|
+|evaluation/tae/fixtures/expectations.json|Private hand-authored answers, selected IDs, gaps and causal offsets.|
+|evaluation/tae/schema.py|cases, expectations and journal_for validate the evaluation profile, hashes, typed intents and chains.|
+|evaluation/tae/oracle.py|Standard-library evaluate and Outcome. Checks the raw prefix, horizon, clock policy, evidence and exact arithmetic independently.|
+|evaluation/tae/strategies.py|read and check_scope. Two isolated selectors use common quality and arithmetic. The replay arm calls interfaces/rest.Service with a task-local Journal. Read.dependencies is private.|
+|tests/tae/test_catalogue.py, tests/tae/test_strategies.py|Catalogue and oracle agreement, negative controls, scope, isolation and seeded reproducibility.|
+
 ## Verification and legacy
 
 - tests/contract/test_sdk_smoke.py runs sdk_probe.py for protocol feasibility. scripts/stage0/guard/sitecustomize.py guards offline execution. tests/fault/test_lifetime.py covers cleanup. The Stage 0 workflow runs these alongside domain and fault checks.
