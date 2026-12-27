@@ -88,6 +88,9 @@ The [TAE-1 record](docs/tae/acceptance.md) covers the fixture and oracle. [TAE-2
 |evaluation/tae/score.py|Answer, Call, Score and Trace schemas. Scores observed results against private expectations and checks both frontiers.|
 |evaluation/tae/deterministic.py|Fresh SDK client and server per task and strategy. Runs the matrix, records JSONL, verifies probes and compares independent runs.|
 |tests/tae/test_mcp.py, tests/tae/test_score.py|SDK discovery, projection, lifecycle, negative controls and score checks. CI invokes tests/tae separately.|
+|evaluation/tae/ollama.py|Loopback HTTP client for installed models. Checks identity, tools, response limits and unloading.|
+|evaluation/tae/model_runner.py|[TAE-3](docs/tae/tae3.md) schedule, fresh SDK sessions, model interaction, version 2 traces, resume and offline rescore. Uses dispatch, score, strategies and oracle.|
+|tests/tae/test_model_runner.py|Offline test doubles and real in-process MCP. Check isolation, qualification, error handling, scoring, repeat agreement and resumption.|
 
 ## Verification and legacy
 

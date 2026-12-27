@@ -45,7 +45,7 @@ jobs:
           uv run --no-sync ruff format --check $files
           uv run --no-sync mypy src/mcp_crypto evaluation tests/tae
           uv run --no-sync python -m pytest -W error -q tests/tae --junitxml=tae.xml
-          uv run --no-sync python -c "import xml.etree.ElementTree as E; cases=E.parse('tae.xml').findall('.//testcase'); assert len(cases)>=145 and not any(c.find('skipped') is not None for c in cases)"
+          uv run --no-sync python -c "import xml.etree.ElementTree as E; cases=E.parse('tae.xml').findall('.//testcase'); assert len(cases)>=155 and not any(c.find('skipped') is not None for c in cases)"
           uv run --no-sync python -m evaluation.tae.deterministic --output .repomix/tae2/first
           uv run --no-sync python -m evaluation.tae.deterministic --output .repomix/tae2/second --compare .repomix/tae2/first
       - run: uv run --no-sync pip-audit --local
