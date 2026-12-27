@@ -74,7 +74,7 @@ The [Stage 3 plan](docs/stage3/plan.md) and [source decision](docs/stage3/g7.md)
 
 ## Temporal Agent Evaluation
 
-The [TAE-1 record](docs/tae/acceptance.md) covers offline, in-process checks. Paths here start at the repository root. Run tests/tae explicitly. The production wheel and default test discovery exclude this workstream.
+The [TAE-1 record](docs/tae/acceptance.md) covers the fixture and oracle. [TAE-2](docs/tae/verification.md) adds in-process SDK execution and deterministic scoring. Paths here start at the repository root. Run tests/tae explicitly. The production wheel and default test discovery exclude this workstream.
 
 |File|Responsibility|
 |---|---|
@@ -84,6 +84,10 @@ The [TAE-1 record](docs/tae/acceptance.md) covers offline, in-process checks. Pa
 |evaluation/tae/oracle.py|Standard-library evaluate and Outcome. Checks the raw prefix, horizon, clock policy, evidence and exact arithmetic independently.|
 |evaluation/tae/strategies.py|read and check_scope. Two isolated selectors use common quality and arithmetic. The replay arm calls interfaces/rest.Service with a task-local Journal. Read.dependencies is private.|
 |tests/tae/test_catalogue.py, tests/tae/test_strategies.py|Catalogue and oracle agreement, negative controls, scope, isolation and seeded reproducibility.|
+|evaluation/tae/dispatch.py|Session exposes three read-only MCP tools. Checks normalized intent, checkpoint, grants and call limits before selection.|
+|evaluation/tae/score.py|Answer, Call, Score and Trace schemas. Scores observed results against private expectations and checks both frontiers.|
+|evaluation/tae/deterministic.py|Fresh SDK client and server per task and strategy. Runs the matrix, records JSONL, verifies probes and compares independent runs.|
+|tests/tae/test_mcp.py, tests/tae/test_score.py|SDK discovery, projection, lifecycle, negative controls and score checks. CI invokes tests/tae separately.|
 
 ## Verification and legacy
 
