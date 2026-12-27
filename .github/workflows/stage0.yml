@@ -35,5 +35,17 @@ jobs:
       - run: uv run --no-sync ruff format --check src tests/protocol tests/contract tests/domain tests/fault tests/stateful tests/performance
       - run: uv run --no-sync mypy
       - run: uv run --no-sync pytest -W error --junitxml=verification.xml
-      - run: uv run --no-sync python -c "import xml.etree.ElementTree as E; root=E.parse('verification.xml'); cases=root.findall('.//testcase'); probes=[c for c in cases if c.get('classname','').endswith('test_sdk_smoke')]; assert len(probes)==5 and len(cases)>=101 and any(c.get('name')=='test_parity' for c in cases) and not any(c.find('skipped') is not None for c in cases), 'missing or skipped test'"
+      - run: uv run --no-sync python -c "import xml.etree.ElementTree as E; root=E.parse('verification.xml'); cases=root.findall('.//testcase'); probes=[c for c in cases if c.get('classname','').endswith('test_sdk_smoke')]; assert len(probes)==5 and len(cases)>=156 and any(c.get('name')=='test_parity' for c in cases) and not any(c.find('skipped') is not None for c in cases), 'missing or skipped test'"
+      - name: TAE checks and independent offline matrices
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $files = @(Get-ChildItem evaluation,tests/tae -Recurse -Filter '*.py' | ForEach-Object FullName)
+          uv run --no-sync ruff check $files
+          uv run --no-sync ruff format --check $files
+          uv run --no-sync mypy src/mcp_crypto evaluation tests/tae
+          uv run --no-sync python -m pytest -W error -q tests/tae --junitxml=tae.xml
+          uv run --no-sync python -c "import xml.etree.ElementTree as E; cases=E.parse('tae.xml').findall('.//testcase'); assert len(cases)>=145 and not any(c.find('skipped') is not None for c in cases)"
+          uv run --no-sync python -m evaluation.tae.deterministic --output .repomix/tae2/first
+          uv run --no-sync python -m evaluation.tae.deterministic --output .repomix/tae2/second --compare .repomix/tae2/first
       - run: uv run --no-sync pip-audit --local

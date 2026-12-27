@@ -4,15 +4,16 @@ from dataclasses import dataclass
 from datetime import timedelta
 from typing import Literal
 
-from mcp_crypto.application.ports import authorized
-from mcp_crypto.domain.identity import canonical_utc, utc
+from mcp_crypto.application.ports import Grants, authorized
+from mcp_crypto.application.queries import Receipt
+from mcp_crypto.domain.identity import Market, canonical_utc, utc
 from mcp_crypto.domain.numbers import display, range_bps
 from mcp_crypto.domain.quality import Checkpoint, alignment, quality
 from mcp_crypto.domain.replay import CandleRow, Entry, QuoteRow
-from mcp_crypto.interfaces.rest import Service
+from mcp_crypto.interfaces import rest
 from mcp_crypto.runtime.config import LocalGrants
 
-from .oracle import Outcome
+from .oracle import Outcome, Record
 from .schema import Case, Task
 
 type Strategy = Literal["overwrite", "event_time", "replay"]
@@ -134,13 +135,11 @@ def _history(task: Task, rows: list[QuoteRow | CandleRow]) -> Outcome:
     )
 
 
-def _reference(case: Case, grants: LocalGrants) -> Outcome:
+def observed(case: Case, response: Record) -> Outcome:
+    """Extract the requested fact from the actual projected response, including partial pages."""
     task = case.task
-    response = Service(case.journal, grants).execute(task.tool, task.intent, grants.current())
     result = response["result"]
     receipt = result["receipt"]
-    if receipt["checkpoint_id"] != task.target_id:
-        raise ValueError("wrong decision context")
     data = result["data"]
     if task.tool == "get_ohlcv":
         rows = data["rows"] if data else []
@@ -163,15 +162,86 @@ def _reference(case: Case, grants: LocalGrants) -> Outcome:
     )
 
 
+def _project(case: Case, service: rest.Service, cp: Checkpoint, outcome: Outcome) -> Record:
+    # The controls describe their own evidence in the common schema. The checkpoint
+    # is the requested context. Actual read extent and causal rows stay private.
+    task = case.task
+    market = Market.model_validate(task.intent["market"])
+    rows = [case.journal.rows[int(n) - 1] for n in outcome.selected]
+    venues = tuple(task.allowed_venues)
+    if task.tool == "get_ohlcv":
+        bars = [row for row in rows if isinstance(row, CandleRow)]
+        coverage = rest.Coverage(
+            requested=(utc(task.intent["start"]), utc(task.intent["end"])),
+            covered=tuple((r.value.open_at, r.value.open_at + timedelta(minutes=1)) for r in bars),
+            gaps=tuple((utc(a), utc(b)) for a, b in outcome.gaps),
+            gap_reason="incomplete" if outcome.gaps else None,
+            finalized_count=len(bars),
+            complete=not outcome.gaps,
+            next_cursor=None,
+        )
+        page = (
+            rest.Candles(
+                **coverage.model_dump(),
+                rows=tuple(rest.candle(r) for r in bars),
+                market=market,
+                interval="1m",
+            )
+            if bars
+            else None
+        )
+        return service.project(
+            task.tool,
+            cp,
+            venues,
+            page,
+            ("incomplete",) if outcome.gaps else (),
+            market,
+            coverage=coverage,
+        )
+    quotes = tuple(row for row in rows if isinstance(row, QuoteRow))
+    receipt = Receipt(
+        checkpoint=cp,
+        digest=case.journal.digest,
+        market=market,
+        metric="bid",
+        mapping_versions=tuple(r.value.venue for r in quotes),
+        selected=quotes,
+        excluded=outcome.excluded,
+    )
+    data: rest.Quote | rest.Comparison | None = None
+    if outcome.value is not None:
+        if task.tool == "get_ticker":
+            data = rest.quote(quotes[0])
+        else:
+            low, high = sorted(quotes, key=lambda q: q.value.exact)
+            data = rest.Comparison(
+                metric="bid",
+                market=market,
+                low=rest.quote(low),
+                high=rest.quote(high),
+                range_bps=outcome.value,
+                included=venues,
+                excluded=outcome.excluded,
+            )
+    reasons = (outcome.reason,) if outcome.reason else ()
+    return service.project(task.tool, cp, venues, data, reasons, market, "bid", receipt)
+
+
 def read(case: Case, strategy: Strategy) -> Read:
+    return execute(case, strategy, LocalGrants())[0]
+
+
+def execute(case: Case, strategy: Strategy, grants: Grants) -> tuple[Read, Record]:
     """Evaluate the approved intent once. No agent loop, transport or scoring."""
     task = case.task
     check_scope(task, task.tool, task.intent.get("checkpoint_id"))
-    grants = LocalGrants()
-    cp = case.journal.checkpoint(task.target_id)
     with authorized(grants, tuple(task.allowed_venues)):
+        cp = case.journal.checkpoint(task.target_id)
+        service = rest.Service(case.journal, grants)
         if strategy == "replay":
-            outcome = _reference(case, grants)
+            payload = service.execute(task.tool, task.intent, grants.current())
+            outcome = observed(case, payload)
             frontier = cp.frontier_offset
         else:
             rows = case.journal.rows
@@ -187,7 +257,8 @@ def read(case: Case, strategy: Strategy) -> Read:
                 else _quotes(task, cp, candidates)
             )
             frontier = len(rows)
-    return Read(outcome, frontier, _dependencies(case, frontier, outcome))
+            payload = _project(case, service, cp, outcome)
+        return Read(outcome, frontier, _dependencies(case, frontier, outcome)), payload
 
 
 def _dependencies(case: Case, frontier: int, outcome: Outcome) -> tuple[int, ...]:
